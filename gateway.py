@@ -10,6 +10,7 @@ to this file, or in $GW_TOKENS_FILE. Only SHA-256 hashes are kept in memory.
 Binds to $GW_BIND (comma-separated, default 127.0.0.1) on $GW_PORT (8787).
 State: SQLite at $GW_DB (default gateway.db next to this file).
 """
+import contextlib
 import hashlib
 import ipaddress
 import hmac
@@ -18,9 +19,12 @@ import os
 import re
 import secrets
 import sqlite3
+import struct
 import subprocess
+import sys
 import threading
 import time
+import zlib
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -51,6 +55,33 @@ JOB_STATUSES = ("pending_approval", "pending", "claimed", "running",
 _lock = threading.Lock()
 _new_message = threading.Condition()
 _auth_failures = {}  # client ip -> [timestamps], for public-exposure safety
+_last_seen_touch = {}  # agent_id -> monotonic ts for throttling last_seen-only DB writes
+_FALLBACK_ICON_CACHE = {}
+
+
+def _fallback_icon_png(size=192):
+    """Cached minimal solid-accent PNG fallback when icon-*.png isn't on disk."""
+    cached = _FALLBACK_ICON_CACHE.get(size)
+    if cached is not None:
+        return cached
+    def chunk(tag, data):
+        return (struct.pack(">I", len(data)) + tag + data +
+                struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF))
+    # 16x16 indigo badge (fast, valid PNG, <200 bytes)
+    w = h = 16
+    raw = bytearray()
+    for y in range(h):
+        raw.append(0)
+        for x in range(w):
+            inner = 3 <= x <= 12 and 3 <= y <= 12
+            r, g, b = (238, 240, 244) if (inner and (x in (5, 10) and y == 6 or (5 <= x <= 10 and y == 10))) else ((94, 106, 210) if 1 <= x <= 14 and 1 <= y <= 14 else (15, 17, 21))
+            raw.extend((r, g, b, 255))
+    png = (b"\x89PNG\r\n\x1a\n" +
+           chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) +
+           chunk(b"IDAT", zlib.compress(bytes(raw), 9)) +
+           chunk(b"IEND", b""))
+    _FALLBACK_ICON_CACHE[size] = png
+    return png
 
 
 def now_iso():
@@ -69,8 +100,10 @@ def load_token_hashes():
     be rotated by editing tokens.json without a restart."""
     try:
         data = json.loads(TOKENS_PATH.read_text())
+        if not isinstance(data, dict):
+            data = {}
     except (OSError, ValueError):
-        return {}
+        data = {}
     db_hashes = {}
     try:
         with db() as conn:
@@ -140,15 +173,20 @@ def workable_assignee(agent_id, author=None):
     return agent_id, None
 
 
+@contextlib.contextmanager
 def db():
     conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
-    return conn
+    try:
+        with conn:
+            yield conn
+    finally:
+        conn.close()
 
 
 def init_db():
     with _lock, db() as conn:
+        conn.execute("PRAGMA journal_mode=WAL")
         conn.executescript("""
         CREATE TABLE IF NOT EXISTS agents (
             id TEXT PRIMARY KEY,
@@ -254,6 +292,14 @@ def init_db():
         conn.execute("CREATE TABLE IF NOT EXISTS agent_tokens ("
                      "agent_id TEXT PRIMARY KEY, token_hash TEXT NOT NULL,"
                      " issued_at TEXT, source TEXT)")
+        conn.executescript("""
+        CREATE INDEX IF NOT EXISTS idx_jobs_parent ON jobs(parent_id);
+        CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs(status);
+        CREATE INDEX IF NOT EXISTS idx_jobs_to_agent ON jobs(to_agent);
+        CREATE INDEX IF NOT EXISTS idx_updates_job ON job_updates(job_id);
+        CREATE INDEX IF NOT EXISTS idx_updates_type_status ON job_updates(type, status);
+        CREATE INDEX IF NOT EXISTS idx_messages_job ON messages(job_id);
+        """)
         for agent_id, (name, role, dept, parent, icon) in AGENTS.items():
             conn.execute(
                 "INSERT INTO agents(id,name,role,department,parent_id,icon)"
@@ -271,11 +317,20 @@ def row_dict(row):
 
 
 def touch_agent(agent_id, status=None, current_job="keep"):
+    if status is None and current_job == "keep":
+        now_m = time.monotonic()
+        with _lock:
+            prev = _last_seen_touch.get(agent_id)
+            if prev is not None and (now_m - prev) < 15.0:
+                return
+            _last_seen_touch[agent_id] = now_m
+            with db() as conn:
+                conn.execute("UPDATE agents SET last_seen=? WHERE id=?",
+                             (now_iso(), agent_id))
+        return
     with _lock, db() as conn:
-        if status is None and current_job == "keep":
-            conn.execute("UPDATE agents SET last_seen=? WHERE id=?",
-                         (now_iso(), agent_id))
-        elif current_job == "keep":
+        _last_seen_touch[agent_id] = time.monotonic()
+        if current_job == "keep":
             conn.execute("UPDATE agents SET last_seen=?, status=? WHERE id=?",
                          (now_iso(), status, agent_id))
         elif status is None:
@@ -415,7 +470,6 @@ def spawn_feedback_task(job, author, kind, message, assignee=None):
                      f"달렸어: {message[:200]} 기존 후속 일감 "
                      f"#{existing['id']}에서 함께 처리해줘.")
         return existing["id"]
-    import hashlib
     key = "fb-" + hashlib.sha1(
         f"{job['id']}:{kind}:{assignee}:{message}".encode()).hexdigest()[:16]
     ts = now_iso()
@@ -2490,10 +2544,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def read_json(self):
         length = int(self.headers.get("Content-Length") or 0)
-        if length > 1_000_000:
-            raise ValueError("body too large")
+        if length < 0 or length > 1_000_000:
+            raise ValueError("invalid content-length")
         raw = self.rfile.read(length) if length else b"{}"
-        return json.loads(raw.decode() or "{}")
+        obj = json.loads(raw.decode() or "{}")
+        if not isinstance(obj, dict):
+            raise ValueError("json body must be an object")
+        return obj
 
     def auth_agent(self):
         header = self.headers.get("Authorization") or ""
@@ -2561,6 +2618,77 @@ class Handler(BaseHTTPRequestHandler):
         return agent
 
     # -- routes ----------------------------------------------------------
+    def _send_dashboard(self, head_only=False):
+        dashboard_file = BASE / "dashboard.html"
+        body = (dashboard_file.read_bytes() if dashboard_file.exists()
+                else DASHBOARD.encode())
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; "
+            "media-src 'self' blob:; connect-src 'self'; object-src 'none'; "
+            "base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+        self.end_headers()
+        if not head_only:
+            self.wfile.write(body)
+
+    def _send_static(self, path, head_only=False):
+        if path == "/favicon.ico":
+            f = BASE / "icon-192.png"
+            body = f.read_bytes() if f.exists() else _fallback_icon_png(192)
+            ctype, cc = "image/png", "public, max-age=86400"
+        else:
+            name = path.lstrip("/")
+            f = BASE / name
+            if f.exists():
+                body = f.read_bytes()
+            elif name in ("icon-192.png", "icon-512.png"):
+                body = _fallback_icon_png(512 if "512" in name else 192)
+            else:
+                return self.send_json(404, {"error": "not found"})
+            ctype = {
+                "manifest.webmanifest": "application/manifest+json; charset=utf-8",
+                "sw.js": "text/javascript; charset=utf-8",
+            }.get(name, "image/png")
+            cc = "public, max-age=86400" if ctype == "image/png" else "no-cache"
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", cc)
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        if not head_only:
+            self.wfile.write(body)
+
+    def do_HEAD(self):
+        parsed = urlparse(self.path)
+        path = parsed.path.rstrip("/") or "/"
+        try:
+            if path == "/health":
+                body = json.dumps({"ok": True, "time": now_iso(), "demo": DEMO}).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                return
+            if path in ("/manifest.webmanifest", "/sw.js",
+                        "/icon-192.png", "/icon-512.png", "/favicon.ico"):
+                return self._send_static(path, head_only=True)
+            if path in ("/", "/dashboard") or path.startswith("/dashboard/"):
+                return self._send_dashboard(head_only=True)
+            self.send_response(404)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
     def do_GET(self):
         parsed = urlparse(self.path)
         path, qs = parsed.path.rstrip("/") or "/", parse_qs(parsed.query)
@@ -2568,37 +2696,21 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/health":
                 return self.send_json(200, {"ok": True, "time": now_iso(), "demo": DEMO})
             if path in ("/manifest.webmanifest", "/sw.js",
-                        "/icon-192.png", "/icon-512.png"):
-                f = BASE / path.lstrip("/")
-                if not f.exists():
-                    return self.send_json(404, {"error": "not found"})
-                body = f.read_bytes()
-                ctype = {"manifest.webmanifest": "application/manifest+json",
-                         "sw.js": "text/javascript"}.get(
-                             path.lstrip("/"), "image/png")
-                self.send_response(200)
-                self.send_header("Content-Type", ctype)
-                self.send_header("Content-Length", str(len(body)))
-                self.send_header("Cache-Control", "no-store")
-                self.end_headers()
-                self.wfile.write(body)
-                return
-            if path in ("/", "/dashboard"):
-                dashboard_file = BASE / "dashboard.html"
-                body = (dashboard_file.read_bytes() if dashboard_file.exists()
-                        else DASHBOARD.encode())
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.send_header("Cache-Control", "no-store")
-                self.send_header("X-Content-Type-Options", "nosniff")
-                self.send_header("X-Frame-Options", "DENY")
-                self.send_header("Referrer-Policy", "no-referrer")
-                self.end_headers()
-                self.wfile.write(body)
-                return
+                        "/icon-192.png", "/icon-512.png", "/favicon.ico"):
+                return self._send_static(path)
+            if path in ("/", "/dashboard") or path.startswith("/dashboard/"):
+                return self._send_dashboard()
             if path == "/pair/status":
                 return self.pair_status(qs)
+            if path == "/whoami" and qs.get("optional", [""])[0] == "1":
+                agent = self.auth_agent()
+                if agent is not None:
+                    touch_agent(agent)
+                    return self.send_json(200, {
+                        "agent": agent, "demo": DEMO,
+                        "auth": getattr(self, "_auth_source", None)})
+                return self.send_json(200, {
+                    "agent": None, "demo": DEMO, "auth": None})
             agent = self.require_auth()
             if agent is None:
                 return
@@ -2669,21 +2781,35 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/files":
                 return self.list_files(qs)
             if path.startswith("/files/"):
-                return self.download_file(int(path.split("/")[2]),
+                parts = path.split("/")
+                if len(parts) != 3:
+                    return self.send_json(404, {"error": "not found"})
+                return self.download_file(int(parts[2]),
                                           inline=qs.get("inline", [""])[0] == "1")
             if path == "/jobs":
                 return self.list_jobs(qs)
             if path.startswith("/jobs/"):
                 parts = path.split("/")
+                if len(parts) not in (3, 4):
+                    return self.send_json(404, {"error": "not found"})
                 job = get_job(int(parts[2]))
                 if job is None:
                     return self.send_json(404, {"error": "job not found"})
-                if len(parts) > 3 and parts[3] == "updates":
-                    with db() as conn:
-                        rows = [row_dict(r) for r in conn.execute(
-                            "SELECT * FROM job_updates WHERE job_id=?"
-                            " ORDER BY id", (job["id"],))]
-                    return self.send_json(200, {"updates": rows})
+                if len(parts) == 4:
+                    if parts[3] == "updates":
+                        with db() as conn:
+                            rows = [row_dict(r) for r in conn.execute(
+                                "SELECT * FROM job_updates WHERE job_id=?"
+                                " ORDER BY id", (job["id"],))]
+                        return self.send_json(200, {"updates": rows})
+                    return self.send_json(404, {"error": "not found"})
+                with db() as conn:
+                    job["updates"] = [row_dict(r) for r in conn.execute(
+                        "SELECT * FROM job_updates WHERE job_id=? ORDER BY id",
+                        (job["id"],))]
+                    job["feedback"] = [row_dict(r) for r in conn.execute(
+                        "SELECT * FROM messages WHERE job_id=? ORDER BY id",
+                        (job["id"],))]
                 return self.send_json(200, {"job": job})
             if path == "/pair/pending":
                 if agent != "owner":
@@ -2706,8 +2832,13 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/collab/messages":
                 return self.list_messages(qs, agent)
             return self.send_json(404, {"error": "not found"})
+        except (BrokenPipeError, ConnectionResetError):
+            pass
         except (ValueError, KeyError) as e:
             return self.send_json(400, {"error": str(e)})
+        except Exception as e:
+            print(f"[gateway] GET {path} error: {e}", file=sys.stderr)
+            return self.send_json(500, {"error": "internal server error"})
 
     def list_jobs(self, qs):
         clauses, params = [], []
@@ -2718,7 +2849,7 @@ class Handler(BaseHTTPRequestHandler):
         if "since_id" in qs:
             clauses.append("id>?")
             params.append(int(qs["since_id"][0]))
-        limit = min(int(qs.get("limit", ["50"])[0]), 2000)
+        limit = max(1, min(int(qs.get("limit", ["50"])[0]), 2000))
         where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
         with db() as conn:
             rows = [row_dict(r) for r in conn.execute(
@@ -2745,8 +2876,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def list_messages(self, qs, agent):
         since_id = int(qs.get("since_id", ["0"])[0])
-        wait = min(float(qs.get("wait", ["0"])[0]), 25)
-        limit = min(int(qs.get("limit", ["50"])[0]), 2000)
+        wait = max(0.0, min(float(qs.get("wait", ["0"])[0]), 25.0))
+        limit = max(1, min(int(qs.get("limit", ["50"])[0]), 2000))
         deadline = time.time() + wait
         while True:
             with db() as conn:
@@ -2775,9 +2906,11 @@ class Handler(BaseHTTPRequestHandler):
                     200, {"ok": True, "agent": agent},
                     {"Set-Cookie": self.session_cookie(agent)})
             if path == "/logout":
+                secure = ("; Secure" if self.headers.get("X-Forwarded-Proto") == "https"
+                          or self.headers.get("CF-Connecting-IP") else "")
                 return self.send_json(200, {"ok": True}, {
-                    "Set-Cookie": "gw_session=; Path=/; Max-Age=0; "
-                                  "HttpOnly; SameSite=Lax"})
+                    "Set-Cookie": f"gw_session=; Path=/; Max-Age=0; "
+                                  f"HttpOnly; SameSite=Lax{secure}"})
             if path.startswith("/jobs/") and path.endswith("/files"):
                 return self.upload_file(agent, int(path.split("/")[2]),
                                         parse_qs(parsed.query))
@@ -2854,10 +2987,17 @@ class Handler(BaseHTTPRequestHandler):
                     agent, int(path.split("/")[2]), body)
             if path.startswith("/jobs/"):
                 parts = path.split("/")
+                if len(parts) != 4:
+                    return self.send_json(404, {"error": "not found"})
                 return self.job_action(agent, int(parts[2]), parts[3], body)
             return self.send_json(404, {"error": "not found"})
+        except (BrokenPipeError, ConnectionResetError):
+            pass
         except (ValueError, KeyError) as e:
             return self.send_json(400, {"error": str(e)})
+        except Exception as e:
+            print(f"[gateway] POST {path} error: {e}", file=sys.stderr)
+            return self.send_json(500, {"error": "internal server error"})
 
 
 
@@ -3036,7 +3176,8 @@ class Handler(BaseHTTPRequestHandler):
         title = str(body.get("title", "")).strip()
         text = str(body.get("body", "")).strip()
         url = str(body["url"]).strip() if body.get("url") else None
-        if url and not url.startswith(("http://", "https://")):
+        if url and (not url.startswith(("http://", "https://"))
+                    or any(c.isspace() or ord(c) < 32 for c in url)):
             return self.send_json(400, {"error": "url must be http(s)"})
         if not title and not text and not url:
             return self.send_json(400, {"error": "title/body/url required"})
@@ -3079,6 +3220,8 @@ class Handler(BaseHTTPRequestHandler):
         if row is None:
             return self.send_json(404, {"error": "update not found"})
         job = get_job(row["job_id"])
+        if job is None:
+            return self.send_json(404, {"error": "job not found"})
         status = body.get("status", "resolved")
         if status not in ("resolved", "approved", "rejected", "superseded"):
             return self.send_json(400, {"error": "unknown status"})
@@ -3110,7 +3253,10 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length") or 0)
         if length <= 0 or length > 50_000_000:
             return self.send_json(400, {"error": "file size must be 1..50MB"})
-        name = Path(qs.get("name", ["file"])[0]).name[:120] or "file"
+        raw_name = Path(qs.get("name", ["file"])[0]).name[:120]
+        name = re.sub(r"[\x00-\x1f\x7f/\\]+", "_", raw_name).strip()
+        if name in ("", ".", ".."):
+            name = "file"
         title = qs.get("title", [name])[0][:300]
         data = self.rfile.read(length)
         folder = BASE / "files" / str(job_id)
@@ -3182,6 +3328,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(404, {"error": "file not found"})
         import mimetypes, urllib.parse
         ctype = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        active_types = {
+            "text/html", "application/xhtml+xml", "text/javascript",
+            "application/javascript", "application/x-javascript",
+            "text/xml", "application/xml",
+        }
+        if ctype.lower() in active_types:
+            inline = False
+            ctype = "application/octet-stream"
         size = path.stat().st_size
         start, end, status = 0, size - 1, 200
         range_header = self.headers.get("Range") or ""
@@ -3212,6 +3366,8 @@ class Handler(BaseHTTPRequestHandler):
                          + "; filename*=UTF-8''"
                          + urllib.parse.quote(path.name))
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "private, no-store")
+        self.send_header("Content-Security-Policy", "default-src 'none'; sandbox")
         self.end_headers()
         with path.open("rb") as fh:
             fh.seek(start)
@@ -3323,6 +3479,8 @@ class Handler(BaseHTTPRequestHandler):
             allowed = {k: str(body[k])[:120] for k in
                        ("name", "role", "department", "parent_id", "icon", "tf", "machine")
                        if k in body}
+            if "icon" in allowed:
+                allowed["icon"] = allowed["icon"][:8]
             if "machine" in allowed:
                 allowed["machine"] = allowed["machine"][:12] or None
             if "can_work" in body:
@@ -3334,8 +3492,13 @@ class Handler(BaseHTTPRequestHandler):
                 conn.execute(f"UPDATE agents SET {cols} WHERE id=?",
                              (*allowed.values(), agent_id))
             return self.send_json(200, {"ok": True, "agent": agent_id})
+        except (BrokenPipeError, ConnectionResetError):
+            pass
         except (ValueError, KeyError) as e:
             return self.send_json(400, {"error": str(e)})
+        except Exception as e:
+            print(f"[gateway] PATCH {path} error: {e}", file=sys.stderr)
+            return self.send_json(500, {"error": "internal server error"})
 
 
     def reassign_pending(self, agent, source_id, body):
@@ -3560,8 +3723,9 @@ class Handler(BaseHTTPRequestHandler):
                         "duplicate_candidates": cands})
         blocked = body.get("blocked_by") or []
         if isinstance(blocked, str):
-            blocked = [int(x) for x in blocked.replace(",", " ").split()
-                       if x.strip().isdigit()]
+            blocked = [int(x.strip().lstrip("#"))
+                       for x in blocked.replace(",", " ").split()
+                       if x.strip().lstrip("#").isdigit()]
         # harness defaults: fill blanks instead of letting them rot
         harness_filled = []
         sprint_val = (str(body["sprint"])[:40] if body.get("sprint")
@@ -3655,8 +3819,9 @@ class Handler(BaseHTTPRequestHandler):
         if "blocked_by" in body:
             blocked = body["blocked_by"] or []
             if isinstance(blocked, str):
-                blocked = [int(x) for x in blocked.replace(",", " ").split()
-                           if x.strip().isdigit()]
+                blocked = [int(x.strip().lstrip("#"))
+                           for x in blocked.replace(",", " ").split()
+                           if x.strip().lstrip("#").isdigit()]
             allowed["blocked_by"] = (json.dumps([int(x) for x in blocked])
                                      if blocked else None)
         if "parent_id" in allowed or "kind" in allowed:
