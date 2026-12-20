@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 보안 취약점 비공개 신고
+    url: https://github.com/aieeiee/pocketcrew/security/advisories/new
+    about: 취약점은 공개 이슈에 올리지 말고 이 비공개 경로로 알려주세요. 자세한 안내는 SECURITY.md를 보세요.
+  - name: 컨트리뷰터 초대 신청 (권한 신청용)
+    url: https://node.aiee.app/form/pocketcrew-invite
+    about: PocketCrew 개발·문서·디자인·테스트에 함께하고 싶다면 신청해 주세요. 보안 취약점 세부 내용은 여기에 적지 마세요.

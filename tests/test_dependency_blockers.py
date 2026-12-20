@@ -23,6 +23,7 @@ class DependencyBlockersTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         patches = (
             patch.object(gateway, "DB_PATH", Path(temp.name) / "test.db"),
+            patch.object(gateway, "TOKENS_PATH", Path(temp.name) / "tokens.json"),
             patch.object(gateway, "DEMO", False),
             patch.dict(os.environ, {"GW_OWNER_CIDRS": "127.0.0.1/32",
                                     "GW_NOTIFY_CMD": "", "GW_NOTIFY_WEBHOOK": ""}),
@@ -30,6 +31,7 @@ class DependencyBlockersTest(unittest.TestCase):
         for p in patches:
             p.start()
             self.addCleanup(p.stop)
+        (Path(temp.name) / "tokens.json").write_text(json.dumps({"owner": "test-owner-token"}))
         gateway.init_db()
         self.server = gateway.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
         thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.05})
@@ -51,7 +53,7 @@ class DependencyBlockersTest(unittest.TestCase):
         url = f"http://127.0.0.1:{self.server.server_port}{path}"
         req = Request(url, method=method,
                       data=json.dumps(data).encode() if data is not None else None,
-                      headers={"Content-Type": "application/json"})
+                      headers={"Content-Type": "application/json", "Authorization": "Bearer test-owner-token"})
         try:
             with urlopen(req, timeout=5) as res:
                 return res.status, json.load(res)

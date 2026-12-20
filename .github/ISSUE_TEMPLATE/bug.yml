@@ -1,0 +1,61 @@
+name: "버그 제보 (Bug Report)"
+description: "동작 오류, UI 깨짐, 테스트 실패 등 버그를 제보합니다."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        토큰(`tokens.json`), `.session-secret`, 인증·권한 우회 등 **보안 취약점**은 공개 이슈로 올리지 말고 [SECURITY.md](https://github.com/aieeiee/pocketcrew/blob/main/SECURITY.md) 절차로 비공개 제보해 주세요.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 증상 요약 (Summary)
+      description: 어떤 문제가 발생하는지 한두 문장으로 요약해 주세요.
+      placeholder: "예: 선행 일감이 cancelled 상태일 때 claim 에러 메시지가 깨집니다."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 단계 (Steps to Reproduce)
+      description: 문제를 다시 일으키는 최소 순서를 적어 주세요.
+      placeholder: |
+        1. `./run.sh` 실행
+        2. 대시보드에서 ...
+        3. ... 클릭 시 오류 발생
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 기대 동작 vs 실제 동작 (Expected vs Actual)
+      description: 원래 어떻게 되어야 하는지와 실제로 일어난 결과를 적어 주세요.
+      placeholder: |
+        - 기대 동작:
+        - 실제 동작:
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 실행 환경 (Environment)
+      description: 실행 방식(로컬 / Docker / 모바일 PWA·Android), OS, Python 버전 등을 적어 주세요.
+      placeholder: |
+        - 실행 방식: 로컬 / Docker / 모바일 (PWA 또는 Android)
+        - OS / 브라우저:
+        - Python 버전: (예: 3.12.x)
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 관련 파일·화면·로그 (선택)
+      description: 관련 파일 경로, 스크린샷, 에러 로그가 있다면 붙여 넣어 주세요. 토큰·비밀번호 등 민감 정보는 꼭 가려 주세요.
+    validations:
+      required: false

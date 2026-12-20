@@ -24,7 +24,7 @@ if [ "${1:-}" = "--service" ]; then
   mkdir -p ~/.config/systemd/user
   cat > ~/.config/systemd/user/pocketcrew.service <<EOF
 [Unit]
-Description=PocketCrew agent gateway
+Description=PocketCrew agent groupware gateway
 After=network-online.target
 
 [Service]

@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f1115">
-<link rel="icon" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="/brand/pocketcrew-symbol.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>PocketCrew · 에이전트 게이트웨이</title>
+<title>PocketCrew — 에이전트 그룹웨어</title>
 <style>
 :root{
   color-scheme:dark;
@@ -151,17 +153,13 @@ aside{
   position:sticky;top:0;height:100vh;overflow-y:auto;
 }
 .aside-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 10px}
+.logo-btn{background:none;border:0;color:inherit;padding:0;margin:0;cursor:pointer;text-align:left;width:100%;border-radius:var(--radius-md);min-width:0}
+.logo-btn:hover .logo{background:var(--bg-hover)}
 .logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:4px;border-radius:var(--radius-md);cursor:pointer;text-align:left;min-width:0}
 .logo:hover{background:var(--bg-hover)}
-.logo .mark{
-  width:30px;height:30px;border-radius:8px;flex:0 0 30px;
-  background:linear-gradient(180deg,#272b36,#181b22);
-  border:1px solid var(--border-strong);
-  display:grid;place-items:center;color:var(--accent-text);
-  box-shadow:0 2px 8px rgba(0,0,0,.35);
-}
-.logo b{font-size:14.5px;display:block;letter-spacing:-.02em;line-height:1.2}
-.logo span{font-size:11px;color:var(--text-muted);display:block;line-height:1.2}
+.logo .mark{width:32px;height:32px;display:block;flex:0 0 32px}
+.logo .wordmark{display:block;width:96px;height:21px;max-width:none;flex:none;margin:-1px 0 -2px -4px}
+.logo span{font-size:10.5px;font-weight:500;color:var(--text-muted);display:block;line-height:1.2}
 .nav-strip{display:flex;flex-direction:column;gap:2px}
 .navlabel{font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);opacity:.72;margin:12px 8px 4px}
 .nav{
@@ -851,6 +849,50 @@ a.wiki{color:var(--accent-text);border-bottom:1px dashed var(--accent-border);cu
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+/* Upstream integrated features: trust cards, global search, inline diagram, blocker chip, SHA/recommended badges */
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.trust-card{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px 14px;line-height:1.6;font-size:13.5px}
+.trust-card h4{margin:0 0 7px;font-size:14px}.trust-card code{font-size:12px;word-break:break-all}
+.gsearch-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:80;
+  width:min(560px,92vw);max-height:min(72dvh,640px);overflow:auto;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 18px 60px rgba(0,0,0,.5);padding:10px;text-align:left}
+.gs-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;
+  color:var(--muted);font-size:12.5px;padding:2px 4px 8px}
+.gs-head b{color:var(--text);font-size:13.5px}
+.gs-group h4{margin:10px 4px 6px;font-size:12px;color:var(--muted);letter-spacing:.04em;font-weight:650}
+.gs-item{display:block;width:100%;box-sizing:border-box;background:var(--panel2);
+  border:1px solid var(--line);border-radius:11px;color:var(--text);
+  padding:10px 12px;margin-bottom:7px;cursor:pointer;text-align:left}
+.gs-item:hover,.gs-item.active{border-color:var(--accent);background:var(--bg-hover)}
+.gs-item .t{font-weight:650;font-size:13.5px;line-height:1.45;word-break:break-word}
+.gs-item .m{color:var(--muted);font-size:12px;margin-top:3px;line-height:1.5;word-break:break-word}
+.gs-item .s{color:var(--text-secondary);font-size:12.5px;margin-top:4px;line-height:1.5;
+  word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gs-item mark{background:#4a3d1a;color:#fdd663;border-radius:3px;padding:0 1px}
+.gs-item .dl{margin-top:7px}
+.gs-note{color:var(--muted);font-size:13px;padding:10px 6px;line-height:1.6}
+.gs-empty{padding:12px 6px}.gs-empty b{font-size:14.5px}
+.gs-empty p{color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 12px}
+.gs-alt{display:flex;gap:7px;flex-wrap:wrap}
+.gw-modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:14px}
+.gw-modal-box{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;
+  width:100%;max-width:1100px;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg)}
+.gw-modal-head{display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.gw-modal-head .ttl{flex:1;min-width:140px;font-weight:700;font-size:15px}
+.gw-modal-body{overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.gw-diagram{overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg-canvas);border:1px solid var(--line);border-radius:11px;padding:10px;max-height:72dvh}
+.gw-diagram.light{background:#fff}
+.gw-diagram svg{display:block;height:auto;max-width:none}
+.gw-modal-body pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:12.5px}
+.card.flash{outline:2px solid var(--amber-fg);outline-offset:2px;transition:outline-color .3s}
+.blocker-chip{background:var(--amber-bg);color:var(--amber-fg);border:1px solid var(--amber-bd);border-radius:999px;padding:0 7px;font-size:11px;cursor:pointer;line-height:1.7}
+.blocker-chip:hover{border-color:var(--amber-fg)}
+.sha{font-family:var(--font-mono);font-size:11px;word-break:break-all;color:var(--muted);margin-top:4px}
+.rec-badge{border:1px solid var(--amber-bd);color:var(--amber-fg);border-radius:99px;padding:0 6px;font-size:10.5px;margin-left:4px}
+.output-more{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.output-req-status{margin-top:6px}
+@media(max-width:760px){.gsearch-panel{left:0;right:0;width:auto;max-height:68dvh}}
 </style>
 </head>
 <body>
@@ -858,12 +900,7 @@ a.wiki{color:var(--accent-text);border-bottom:1px dashed var(--accent-border);cu
 
 <aside aria-label="사이드바">
   <div class="aside-top">
-    <button type="button" class="logo" data-action="go-home" aria-label="PocketCrew 홈으로 이동">
-      <div class="mark" aria-hidden="true">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/><circle cx="9" cy="11" r="1.2" fill="currentColor"/><circle cx="15" cy="11" r="1.2" fill="currentColor"/></svg>
-      </div>
-      <div><b>PocketCrew</b><span>agent gateway</span></div>
-    </button>
+    <button type="button" class="logo-btn" data-action="go-home" aria-label="PocketCrew 홈으로 이동"><div class="logo"><img class="mark" src="/brand/pocketcrew-symbol.svg" width="32" height="32" alt=""><div><img class="wordmark" src="/brand/pocketcrew-wordmark-dark.svg" width="96" height="21" alt="PocketCrew"><span>에이전트 그룹웨어</span></div></div></button>
   </div>
 
   <nav class="nav-strip" aria-label="주요 메뉴">
@@ -879,6 +916,10 @@ a.wiki{color:var(--accent-text);border-bottom:1px dashed var(--accent-border);cu
     <button type="button" class="nav" data-view="activity">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       <span>활동 기록</span>
+    </button>
+    <button type="button" class="nav" data-view="chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>채팅</span><span class="count" id="count-chat">–</span>
     </button>
     <button type="button" class="nav" data-view="files">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
@@ -897,6 +938,10 @@ a.wiki{color:var(--accent-text);border-bottom:1px dashed var(--accent-border);cu
     <button type="button" class="nav" data-view="new">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       <span>새 일감</span>
+    </button>
+    <button type="button" class="nav" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>설정·데이터</span>
     </button>
   </nav>
 
@@ -920,9 +965,10 @@ a.wiki{color:var(--accent-text);border-bottom:1px dashed var(--accent-border);cu
     <div class="right">
       <div class="search-wrap">
         <svg class="s-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="search" type="search" placeholder="일감·#번호·에이전트 검색" aria-label="전역 검색" autocomplete="off">
+        <input id="search" type="search" placeholder="전역 검색 — 일감·결정·파일·메시지" aria-label="전역 검색" autocomplete="off">
         <button type="button" id="search-clear" class="search-clear hidden" data-action="clear-search" aria-label="검색어 지우기">✕</button>
         <button type="button" class="search-kbd" data-action="open-cmdk" title="커맨드 팔레트 (Cmd/Ctrl+K)">⌘K</button>
+        <div id="gsearch-panel" class="gsearch-panel hidden" role="listbox" aria-label="전역 검색 결과"></div>
       </div>
       <span class="sub" id="updated"></span>
       <button type="button" class="btn ghost small" id="btn-refresh" data-action="refresh">새로고침</button>
@@ -934,6 +980,7 @@ a.wiki{color:var(--accent-text);border-bottom:1px dashed var(--accent-border);cu
   <div id="unauth-main" class="hidden"></div>
 
   <section id="view-inbox"><div id="inbox"></div></section>
+  <section id="view-chat" class="hidden"><div id="chat-root"></div></section>
 
   <section id="view-issues" class="hidden">
     <div class="nowstrip" id="nowstrip"></div>
@@ -964,6 +1011,8 @@ a.wiki{color:var(--accent-text);border-bottom:1px dashed var(--accent-border);cu
           <div class="export-drop">
             <button type="button" class="btn subtle small" data-action="export" data-path="/export/obsidian.zip" data-name="pocketcrew-obsidian.zip">옵시디언 볼트 (.zip)</button>
             <button type="button" class="btn subtle small" data-action="export" data-path="/export/canvas" data-name="structure.canvas">JSON Canvas (.canvas)</button>
+            <button type="button" class="btn subtle small" data-action="open-structure" data-kind="excalidraw">엑스컬리드로우 바로 보기</button>
+            <button type="button" class="btn subtle small" data-action="open-structure" data-kind="mermaid">머메이드 바로 보기</button>
             <button type="button" class="btn subtle small" data-action="export" data-path="/export/excalidraw" data-name="structure.excalidraw">엑스컬리드로우 (.excalidraw)</button>
             <button type="button" class="btn subtle small" data-action="copy-mermaid">머메이드 코드 복사</button>
             <button type="button" class="btn subtle small" data-action="export" data-path="/export/mermaid" data-name="structure.mmd">머메이드 파일 (.mmd)</button>
@@ -1149,6 +1198,22 @@ a.wiki{color:var(--accent-text);border-bottom:1px dashed var(--accent-border);cu
       </div>
       <button type="button" class="btn" data-action="register-agent">등록하고 토큰 발급</button>
       <div class="body" id="ag-result" style="margin-top:10px;font-size:12.5px;word-break:break-all"></div>
+    </div>
+  </section>
+  <section id="view-settings" class="hidden">
+    <div class="panel" style="max-width:980px">
+      <h3>내 데이터는 어디에 있나요?</h3>
+      <div class="sub" style="margin-bottom:12px;line-height:1.6">이 화면의 일감·결정·메시지는 외부 클라우드가 아니라 <b>자가호스팅 에이전트 게이트웨이</b>에만 저장됩니다. 위치·백업·내보내기·삭제 방법을 한곳에서 확인할 수 있습니다.</div>
+      <div class="trust-grid">
+        <div class="trust-card"><h4>📍 데이터 위치</h4>일감·실행블록·메시지·결정은 서버의 <code>gateway.db</code>(SQLite)에, 첨부 파일은 같은 데이터 디렉터리의 <code>files/</code> 폴더에 저장됩니다. 이 기기에는 로그인 토큰과 화면 설정만 브라우저에 남습니다.</div>
+        <div class="trust-card"><h4>💾 백업</h4>날짜별 DB 백업은 서버 <code>backups/</code> 폴더에 저장됩니다 (<code>backup-db.py</code> 실행 시 생성, 최근 14개 보관). 중요한 결정 전에는 내보내기로 사본을 보관하세요.</div>
+        <div class="trust-card"><h4>⬇️ 내보내기</h4>언제든 전체 구조를 파일로 가져갈 수 있습니다. 목표를 열어둔 상태면 그 목표만 내보냅니다.
+          <div class="actions" style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn ghost small" data-action="export" data-path="/export/obsidian.zip" data-name="pocketcrew-obsidian.zip">옵시디언 볼트 (.zip)</button>
+            <button type="button" class="btn ghost small" data-action="export" data-path="/export/canvas" data-name="structure.canvas">JSON Canvas</button>
+          </div></div>
+        <div class="trust-card"><h4>🗑️ 삭제 방법</h4>일감 하나는 상세 화면에서 <b>취소</b>할 수 있습니다(기록 유지). 이 기기의 로그인 토큰은 <b>로그아웃</b>하면 즉시 삭제됩니다. 첨부 파일·전체 데이터 완전 삭제는 주인 승인 후 서버에서 직접 수행하세요.</div>
+      </div>
     </div>
   </section>
 </main>
@@ -1429,12 +1494,14 @@ const VIEW_TITLES={
   inbox:["내 결정 대기","결정할 항목과 병목만 모아 한곳에서 처리하세요"],
   issues:["목표·일감","에이전트들이 맡은 목표와 실행 구조"],
   activity:["활동 기록","협업방 메시지와 일감 이벤트 타임라인"],
+  chat:["채팅","에이전트 채팅방 — 전체·TF·일감방. @로 멘션하면 상대가 깨어납니다"],
   files:["파일함","에이전트들이 올린 아웃풋 파일 보관함"],
   graph:["일감 그래프","목표·에픽·스토리·에이전트 연결을 한눈에"],
   org:["조직도","에이전트 상태·부하·프로필 관리"],
-  new:["새 일감","기획 시작, 팀 템플릿 적용, 일감·에이전트 등록"]
+  new:["새 일감","기획 시작, 팀 템플릿 적용, 일감·에이전트 등록"],
+  settings:["설정·데이터","데이터 위치·백업·내보내기·삭제 방법"]
 };
-const VIEWS=new Set(["inbox","issues","activity","files","graph","org","new"]);
+const VIEWS=new Set(["inbox","issues","activity","chat","files","graph","org","new","settings"]);
 const MODES=new Set(["goals","tree","board"]);
 
 // Safe token extraction: preserve location.search, strip accidental ?token=
@@ -1459,7 +1526,7 @@ let connState={status:"ok",lastOkAt:null,lastErr:"",partial:{insights:null,files
 let autoOwner=false, sessionOwner=false, sessionRenewed=false, demoMode=false;
 let myId="", authNotice="", _authResolved=false, _templatesLoaded=false, _refreshInFlight=false;
 let pendingPairs=[];
-let state={agents:[],jobs:[],messages:[],insights:null,files:[]};
+let state={agents:[],jobs:[],attentionJobs:[],messages:[],insights:null,files:[]};
 let idx={agentById:new Map(),jobById:new Map(),childrenByParent:new Map(),progressById:new Map(),backlinksCache:new Map()};
 let lastStateSig="", lastAuthSig="";
 
@@ -1788,7 +1855,10 @@ function applyInitialRoute(){
   view=r.view;viewMode=r.mode;selectedGoal=r.goal;sprintFilter=r.sprint;activeFilter=r.filter;
   if(r.q){const s=document.getElementById("search");if(s)s.value=r.q;fileQuery=r.q;const fq=document.getElementById("file-q");if(fq)fq.value=r.q;}
   if(r.kind){fileKind=r.kind;const fk=document.getElementById("file-kind");if(fk)fk.value=r.kind;}
-  if(r.agent&&r.view==="issues") issueAgent=r.agent;
+  if(r.agent){
+    if(r.view==="issues") issueAgent=r.agent;
+    else drawerAgentId=r.agent;
+  }
   updateSearchClearBtn();
   switchView(view,{replace:true,keepGoal:true});
   setMode(viewMode,{replace:true});
@@ -2208,15 +2278,16 @@ async function refresh(force=false){
       fetch("/session",{method:"POST",body:"{}",headers:token?{Authorization:"Bearer "+token,"Content-Type":"application/json"}:{"Content-Type":"application/json"}}).catch(()=>{});
     }
     connState.partial={insights:null,files:null,templates:connState.partial.templates};
-    const [a,j,m,ins,pp,fl]=await Promise.all([
+    const [a,j,att,m,ins,pp,fl]=await Promise.all([
       api("/agents"),
       api("/jobs?limit=1000"),
+      api("/jobs?attention=1").catch(()=>({jobs:[]})),
       api("/collab/messages?limit=100"),
       api("/insights").catch(e=>{connState.partial.insights=e;return null;}),
       myId==="owner"?api("/pair/pending").catch(()=>null):Promise.resolve(null),
       api("/files").catch(e=>{connState.partial.files=e;return null;})
     ]);
-    state={agents:a.agents||[],jobs:j.jobs||[],messages:m.messages||[],insights:ins,files:fl?fl.files:[]};
+    state={agents:a.agents||[],jobs:j.jobs||[],attentionJobs:att.jobs||[],messages:m.messages||[],insights:ins,files:fl?fl.files:[]};
     pendingPairs=pp?pp.pending:[];
     rebuildIndexes();
     bootState="ready";
@@ -2262,9 +2333,15 @@ async function refresh(force=false){
 }
 
 /* ==================== Sidebar Counts, Viz, Agents & Select Sync ==================== */
+function inboxJobs(){
+  const m=new Map();
+  for(const j of [...state.jobs,...(state.attentionJobs||[])])
+    if(!m.has(j.id)) m.set(j.id,j);
+  return [...m.values()];
+}
 function openDecisions(){
   const items=[];
-  for(const j of state.jobs) if(!["done","failed","cancelled"].includes(j.status))
+  for(const j of inboxJobs()) if(!["done","failed","cancelled"].includes(j.status))
     for(const u of j.updates||[]) if(u.type==="decision"&&u.status==="open") items.push({u,j});
   return items.sort((a,b)=>b.u.id-a.u.id);
 }
@@ -2273,7 +2350,7 @@ function pendingApprovalJobs(){
 }
 function renderShellCounts(){
   const openDec=openDecisions().length;
-  const openBlk=state.jobs.reduce((n,j)=>j.status==="cancelled"?n:n+(j.updates||[]).filter(u=>u.type==="blocker"&&u.status==="open").length,0);
+  const openBlk=inboxJobs().reduce((n,j)=>j.status==="cancelled"?n:n+(j.updates||[]).filter(u=>u.type==="blocker"&&u.status==="open").length,0);
   const openApp=pendingApprovalJobs().length;
   const inboxTotal=openDec+openBlk+openApp+(myId==="owner"?pendingPairs.length:0);
   const ci=document.getElementById("count-inbox");
@@ -2529,7 +2606,82 @@ function registerPreviewMeta(u,job){
   const ext=(u.file_name||"").toLowerCase().match(/\.[a-z0-9]+$/)?.[0]||"";
   previewMetaMap.set(u.id,{update_id:u.id,file_name:u.file_name,kind:k,ext,job_id:job?job.id:u.job_id,job_title:job?job.title:""});
 }
-function attachmentsHtml(u,j){
+const outputReqSet=new Set(); // in-flight guard only — released on completion/failure
+const OUTPUT_REREQUEST_AFTER_MS=24*60*60*1000;
+const OUTPUT_REQ_MSG="[결과물 요청] 결정 전에 확인할 결과물(파일·링크·영상·문서)을 아웃풋 블록으로 올려줘. 결과물이 없으면 현재 상태와 남은 작업을 진행 블록으로 알려줘.";
+const OUTPUT_REREQ_MSG="[결과물 요청] 아직 결과물이 확인되지 않아 다시 요청해요. 결정 전에 확인할 결과물(파일·링크·영상·문서)을 아웃풋 블록으로 올려줘. 결과물이 없으면 현재 상태와 남은 작업을 진행 블록으로 알려줘.";
+const outputsExpanded=new Set();
+function toggleOutputs(slotId){
+  outputsExpanded.has(slotId)?outputsExpanded.delete(slotId):outputsExpanded.add(slotId);
+  render();
+  const el=document.getElementById("out-more-"+slotId);
+  if(el) el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function outputReqStatus(j){
+  if(j.output_request!==undefined) return j.output_request;
+  const fb=(j.feedback||[]).filter(m=>new RegExp("^일감 #"+j.id+" \\[결과물 요청\\]").test(m.body||""));
+  if(!fb.length) return null;
+  const last=fb[fb.length-1];
+  const fups=(state.jobs||[]).filter(x=>x.source_job_id===j.id
+    &&/^\[(피드백 반영|이어받기)\]/.test(x.title||"")
+    &&((x.title||"").includes("결과물 아웃풋 제출")||(x.body||"").includes("[결과물 요청 지침]")))
+    .sort((a,b)=>a.id-b.id);
+  const f=fups[fups.length-1];
+  return {requested_at:last.created_at,request_count:fb.length,
+    followup_job_id:f?f.id:null,followup_status:f?f.status:null};
+}
+function fmtReqAt(iso){
+  const d=new Date(iso||"");if(isNaN(d)) return "";
+  const p=n=>String(n).padStart(2,"0");
+  const hm=`${p(d.getHours())}:${p(d.getMinutes())}`;
+  const now=new Date();
+  return d.toDateString()===now.toDateString()?hm:`${d.getMonth()+1}/${d.getDate()} ${hm}`;
+}
+function outputReqStatusText(req){
+  const st=req.followup_status;
+  if(st==="claimed"||st==="running") return "요청 확인됨 · 작업 중";
+  if(st==="done") return "요청 처리 완료";
+  if(st==="failed") return "요청 처리 실패 · 응답 없음";
+  if(st==="cancelled") return "요청 취소됨";
+  return "요청 완료 · 응답 대기";
+}
+function canRerequestOutput(req){
+  if(!req) return false;
+  if(["failed","cancelled","done"].includes(req.followup_status)) return true;
+  const t=Date.parse(req.requested_at||"");
+  return !isNaN(t)&&Date.now()-t>=OUTPUT_REREQUEST_AFTER_MS;
+}
+function outputRequestHtml(j){
+  if(demoMode) return "";
+  const req=outputReqStatus(j);
+  if(!req)
+    return `<div class="actions"><button type="button" class="btn ghost small" data-action="request-output" data-job-id="${j.id}" data-rerequest="0">결과물 요청하기</button></div>`;
+  const when=fmtReqAt(req.requested_at);
+  const fup=req.followup_job_id?` · 후속 일감 <button type="button" class="btn subtle xs" data-action="open-job" data-job-id="${req.followup_job_id}">#${req.followup_job_id}</button>`:"";
+  const rereq=canRerequestOutput(req)
+    ?`<div class="actions"><button type="button" class="btn ghost small" data-action="request-output" data-job-id="${j.id}" data-rerequest="1">결과물 다시 요청</button><span class="sub">${req.request_count>1?`재요청 ${req.request_count-1}회 · `:""}응답이 없어 다시 요청할 수 있어요</span></div>`
+    :"";
+  return `<div class="sub output-req-status">📨 ${outputReqStatusText(req)}${when?` (요청 시각 ${when})`:""}${fup}</div>${rereq}`;
+}
+async function requestOutput(jobId,btn,isRerequest){
+  if(outputReqSet.has(jobId)) return;
+  outputReqSet.add(jobId);
+  const orig=btn?btn.textContent:"";
+  if(btn){btn.disabled=true;btn.textContent="요청 중…";}
+  try{
+    await api(`/jobs/${jobId}/feedback`,"POST",
+      {message:isRerequest?OUTPUT_REREQ_MSG:OUTPUT_REQ_MSG,kind:"output_request"});
+    toast(isRerequest?"결과물을 다시 요청했어요":"결과물 요청을 보냈어요","success");
+    await refresh(); // re-render from server-derived output_request state
+  }catch(e){
+    if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=orig;}
+    notify("요청 실패: "+friendlyError(e),"error");
+  }finally{
+    outputReqSet.delete(jobId);
+  }
+}
+function attachmentsHtml(u,j,slotId){
+  slotId=slotId||`job-${j.id}-${u.id||0}`;
   const jobs=[j,...descendantJobs(j)];
   const files=[], seen=new Set(), links=[], lseen=new Set(), outputs=[];
   for(const job of jobs){
@@ -2541,8 +2693,7 @@ function attachmentsHtml(u,j){
     }
   }
   if(!files.length&&!links.length&&!outputs.length){
-    return `<div class="sub" style="margin-top:10px">첨부된 결과물이 아직 없습니다</div>
-      ${demoMode?"":`<div class="actions"><button type="button" class="btn ghost small" data-action="request-output" data-job-id="${j.id}">결과물 요청하기</button></div>`}`;
+    return `<div class="sub" style="margin-top:10px">첨부된 결과물이 아직 없습니다</div>${outputRequestHtml(j)}`;
   }
   const src=x=>x._job.id!==j.id?` <span class="sub">(#${x._job.id} ${esc(x._job.title)})</span>`:"";
   const rows=files.map(x=>{
@@ -2555,13 +2706,38 @@ function attachmentsHtml(u,j){
     </div>`;
   }).join("");
   const linkRows=links.map(x=>`<div class="actions file-row">${safeLinkHtml(x.url,"링크 열기","btn ghost small")}<span class="sub fname">${esc(x.url)}${src(x)}</span></div>`).join("");
-  const outRows=outputs.slice(0,4).map(x=>`<div class="body" style="border-left:2px solid var(--border-default);padding-left:10px;margin-top:8px">
+  const OUTPUTS_SHOWN=5;
+  const showAll=outputsExpanded.has(slotId);
+  const shown=showAll?outputs:outputs.slice(0,OUTPUTS_SHOWN);
+  const outRows=shown.map(x=>`<div class="body output-row" style="border-left:3px solid var(--line);padding-left:10px;margin-top:8px">
     <b>${esc(x.title||"아웃풋")}</b>${src(x)}${x.body?md(x.body):""}</div>`).join("");
-  return `<div class="sub" style="margin-top:10px">결과물·근거 파일</div>${rows}${linkRows}${outRows}`;
+  const outMore=outputs.length>OUTPUTS_SHOWN
+    ?`<div class="actions output-more" id="out-more-${slotId}"><span class="sub">📦 아웃풋 전체 ${outputs.length}개 중 ${shown.length}개 표시</span>
+      <button type="button" class="btn ghost small" onclick="toggleOutputs('${slotId}')">${showAll?"접기":`모두 보기 (${outputs.length-OUTPUTS_SHOWN}개 더)`}</button></div>`
+    :"";
+  return `<div class="sub" style="margin-top:10px">결과물·근거 파일</div>${rows}${linkRows}${outRows}${outMore}`;
+}
+function toggleDecision(uid){
+  openDecisionId=openDecisionId===uid?null:uid;
+  decisionInit=true;
+  renderActiveView();
+}
+function goLatestDecision(uid){
+  switchView("inbox");
+  openDecisionId=uid;decisionInit=true;
+  renderActiveView();
+  const el=document.getElementById("dec-card-"+uid);
+  if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function decErrorHtml(uid){
   const e=decErrors[uid];if(!e)return "";
-  return `<div class="dec-error"><span>${esc(e.msg)}</span>
+  if(e.conflict){
+    const btn=e.latest
+      ?`<button type="button" class="btn small" style="margin-left:8px" data-action="go-latest-decision" data-uid="${e.latest}">최신 결정으로 이동</button>`
+      :`<button type="button" class="btn small" style="margin-left:8px" data-action="go-decisions">결정 목록으로</button>`;
+    return `<div class="dec-error">⚠️ ${esc(e.msg)}${btn}</div>`;
+  }
+  return `<div class="dec-error">⚠️ ${esc(e.msg)}
     <button type="button" class="btn ghost xs" data-action="resolve-update" data-uid="${uid}" data-status="${esc(e.status)}" data-src="${esc(e.src||"")}">다시 시도</button></div>`;
 }
 function blkBottleneck(u,j){
@@ -2577,7 +2753,7 @@ function inboxItem(u,j,where="inbox"){
     const noteId=`dec-note-${where}-${u.id}`;
     const detail=open?`
       ${u.body?`<div class="body">${md(u.body)}</div>`:""}
-      ${attachmentsHtml(u,j)}
+      ${attachmentsHtml(u,j,`${where}-${u.id}`)}
       ${demoMode?"":`<div data-form-root="decision" data-uid="${u.id}">
         <textarea class="dec-note" id="${noteId}" data-field="dec-note" rows="2" aria-label="결정 메모"
           placeholder="결정 메모 (선택) — 승인 조건이나 반려 이유를 적으면 담당에게 전달됩니다"
@@ -2587,7 +2763,7 @@ function inboxItem(u,j,where="inbox"){
           <button type="button" class="btn danger-ghost small dec-btn-${u.id}" data-action="resolve-update" data-uid="${u.id}" data-status="rejected" data-src="${esc(where)}">반려</button>
           <button type="button" class="btn subtle small" data-action="go-context" data-job-id="${j.id}">일감 맥락 보기 ›</button>
         </div>${decErrorHtml(u.id)}</div>`}`:"";
-    return `<div class="inbox-item decision ${open?"open":""}" id="dec-card-${esc(where)}-${u.id}">
+    return `<div class="inbox-item decision ${open?"open":""}" id="${where==="inbox"?"dec-card-"+u.id:"dec-card-"+esc(where)+"-"+u.id}">
       <div class="dec-head" role="button" tabindex="0" aria-expanded="${open?"true":"false"}" data-action="toggle-decision" data-uid="${u.id}">
         <div class="sub">${ctx} · #${j.id}</div>
         <div class="ttl">${esc(u.title||"의사결정 요청")}</div>
@@ -2727,7 +2903,7 @@ function renderInbox(){
   if(ae&&document.getElementById("view-inbox").contains(ae)&&/TEXTAREA|INPUT|SELECT/.test(ae.tagName)) return;
   const q=(document.getElementById("search")?.value||"").trim().toLowerCase();
   const items=[];
-  for(const j of state.jobs) if(j.status!=="cancelled") for(const u of j.updates||[]){
+  for(const j of inboxJobs()) if(j.status!=="cancelled") for(const u of j.updates||[]){
     if(!matches(q,u.title,u.body,u.agent,agentName(u.agent),j.title,"#"+j.id)) continue;
     items.push({u,j});
   }
@@ -2739,6 +2915,18 @@ function renderInbox(){
   const answers=items.filter(x=>x.u.type==="answer").sort(byNew).slice(0,8);
   if(!decisionInit&&decisions.length){openDecisionId=decisions[0].u.id;decisionInit=true;}
   const insP=insightsParts(blockers.length>0);
+  const rq=(state.insights&&state.insights.ready_queue)||{queue:[],total:0,excluded:{}};
+  const queueHtml=q?"":`<div class="inbox-sec">🚦 착수 가능 대기열 <span class="sec-cnt">${rq.total||0}</span></div>`
+    +((rq.queue||[]).length?(rq.queue||[]).map((e,i)=>{
+      const j=e.job,sg=e.suggested_agent;
+      return `<div class="bneck s2 clickable-job" role="button" tabindex="0" data-action="open-job" data-job-id="${j.id}">
+        <div class="sev">${i+1}</div><div class="bn-main">
+        <div class="ttl">#${j.id} ${esc(j.title)}</div>
+        <div class="det">담당 ${esc(agentName(j.to_agent))}${j.due_date?" · 마감 "+esc(j.due_date):""} · ${esc((e.sort_reasons||[]).join(" · "))}</div>
+        <div class="fix">${sg?`제안 실행기: ${esc(sg.name||sg.id)} (여유 슬롯 ${sg.free_slots}/${sg.capacity} · ${esc(sg.match_reason)})`:"제안 실행기 없음 — 여유 슬롯 있는 실행기가 없어요"}</div>
+        </div></div>`;}).join("")
+      :`<div class="empty">지금 바로 착수할 수 있는 대기 일감이 없습니다.</div>`)
+    +`<div class="sub" style="margin:4px 0 12px">제외: 선행 미완료 ${(rq.excluded||{}).dependency_blocked||0}건 · 표시 전용 담당 ${(rq.excluded||{}).display_only||0}건 · 승인 대기 ${(rq.excluded||{}).pending_approval||0}건 · 열린 블로커 ${(rq.excluded||{}).open_blocker||0}건</div>`;
   const sec=(title,list,emptyHtml)=>`<div class="inbox-sec">${title} <span class="sec-cnt">${list.length}</span></div>`+
     (list.length?list.map(x=>inboxItem(x.u,x.j,"inbox")).join(""):emptyHtml);
   const inboxEl=document.getElementById("inbox");
@@ -2753,6 +2941,7 @@ function renderInbox(){
     +(q?"":(insP.now+insP.viz))
     +sec("의사결정 대기",decisions,q?emptyCta("검색과 일치하는 의사결정이 없어요.","검색어 지우기","clear-search"):nextStepEmpty("결정 대기 중인 항목이 없습니다. 에이전트들이 순조롭게 진행 중이에요."))
     +sec("멈춤·이슈",blockers,emptyCta("멈춘 일이 없습니다.","목표·일감 보기","go-issues"))
+    +queueHtml
     +(q?"":insP.bn)
     +sec("최근 아웃풋",outputs,emptyCta("아직 올라온 아웃풋이 없습니다.","새 일감 맡기기","go-new-job",'data-kind="task"'))
     +sec("최근 답변",answers,emptyCta("아직 답변이 없습니다.","협업방 메시지 보내기","go-message"));
@@ -2952,6 +3141,47 @@ function goalDetail(g){
   </div>`;
 }
 
+function recordedSha(u){
+  const m=((u.title||"")+" "+(u.body||"")).match(/\b[0-9a-f]{64}\b/i);
+  return m?m[0].toLowerCase():"";
+}
+async function showFileSha(uid){
+  const el=document.getElementById("sha-"+uid);
+  if(el) el.textContent="SHA-256 계산 중…";
+  try{
+    const r=await fetch(`/files/${uid}`,{headers:token?{Authorization:"Bearer "+token}:{}});
+    if(!r.ok) throw new Error("fetch failed");
+    const buf=await r.arrayBuffer();
+    const digest=await crypto.subtle.digest("SHA-256",buf);
+    const hex=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+    if(el) el.textContent="SHA-256: "+hex;
+  }catch(e){if(el) el.textContent="SHA-256 계산 실패 (보안 연결에서 다시 시도)";}
+}
+function decisionChoices(u){
+  const body=u.body||"";
+  const rec=(body.match(/(?:권장안?|추천)\s*[:：]?\s*([A-C①②③1-3])/)||[])[1]||"";
+  const seen=new Set(), out=[];
+  for(const line of body.split("\n")){
+    const m=line.match(/^\s*(?:[-*]\s*)?(?:선택지\s*)?([A-C]|[①②③]|[1-3])\s*[).:：]\s*(.+)$/);
+    if(!m||seen.has(m[1])) continue;
+    seen.add(m[1]);
+    out.push({label:m[1],text:m[2].trim().slice(0,160),recommended:m[1]===rec||/권장|추천/.test(m[2])});
+    if(out.length>=5) break;
+  }
+  return out;
+}
+function chooseDecision(uid,choice,btn){
+  const root=btn&&btn.closest('[data-form-root="decision"]');
+  const box=root?root.querySelector('[data-field="dec-note"]'):null;
+  const memo=((box&&box.value.trim())||decDrafts[uid]||"").trim();
+  decDrafts[uid]="선택: "+choice+(memo?"\n"+memo:"");
+  if(box) box.value=decDrafts[uid];
+  resolveUpdate(uid,"approved","drawer",btn);
+}
+function blockerRelease(u){
+  const lines=(u.body||"").split("\n").map(s=>s.trim()).filter(Boolean);
+  return lines.find(s=>/해제|재개|필요|조건/.test(s))||"";
+}
 function updatesSection(j,scope="card"){
   const ups=j.updates||[];
   const open=ups.filter(u=>u.status==="open"&&["decision","blocker"].includes(u.type));
@@ -2960,24 +3190,32 @@ function updatesSection(j,scope="card"){
     const k=u.file_name?fileKindOf(u.file_name):"";
     const ext=(u.file_name||"").toLowerCase().match(/\.[a-z0-9]+$/)?.[0]||"";
     const pv=u.file_name&&canPreviewFile({kind:k,ext});
+    const sha=u.type==="output"?recordedSha(u):"";
+    const choices=(u.type==="decision"&&u.status==="open"&&!demoMode)?decisionChoices(u):[];
+    const release=u.type==="blocker"?blockerRelease(u):"";
     return `<div class="block ${esc(u.type)}">
       <b>${esc(UPDATE_LABEL[u.type]||u.type)}</b> ${esc(u.title||"")}
       <span class="sub" style="margin-left:6px">${esc(agentName(u.agent))} · ${u.status==="open"?"열림":({resolved:"해결됨",approved:"승인됨",rejected:"반려됨",superseded:"대체됨"}[u.status]||esc(u.status))}</span>
+      ${release?`<div class="body">해제 조건: ${esc(release)}</div>`:""}
       ${u.body?`<div class="body">${md(u.body)}</div>`:""}
       ${u.url?`<div>${safeLinkHtml(u.url)}</div>`:""}
       ${u.file_name?`<div class="actions">
         ${pv?`<button type="button" class="btn ghost xs" data-action="preview-file" data-uid="${u.id}">바로보기</button>`:""}
         <button type="button" class="btn ghost xs" data-action="download" data-uid="${u.id}" data-name="${esc(u.file_name)}">다운로드: ${esc(u.file_name)}</button>
-      </div>`:""}
+        <button type="button" class="btn ghost xs" data-action="show-file-sha" data-uid="${u.id}">SHA-256 보기</button>
+      </div><div class="sha" id="sha-${u.id}">${sha?"SHA-256: "+esc(sha):""}</div>`:(sha?`<div class="sha">SHA-256: ${esc(sha)}</div>`:"")}
       ${u.resolution?`<div class="body">결정/해결: ${md(u.resolution)}</div>`:""}
       ${u.status==="open"&&u.type==="decision"&&!demoMode?`<div data-form-root="decision" data-uid="${u.id}">
+        ${choices.length?`<div class="actions" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          ${choices.map(c=>`<button type="button" class="btn ${c.recommended?"":"ghost"} xs dec-btn-${u.id}" data-action="choose-decision" data-uid="${u.id}" data-choice="${esc(c.label+" "+c.text)}">${esc(c.label)} 선택·결정${c.recommended?'<span class="rec-badge">권장안</span>':""}</button>`).join("")}
+        </div>`:""}
         <textarea class="dec-note" data-field="dec-note" rows="2" aria-label="결정 메모" placeholder="결정 메모 (선택)" oninput="decDrafts[${u.id}]=this.value">${esc(decDrafts[u.id]||"")}</textarea>
         <div class="actions">
           <button type="button" class="btn small dec-btn-${u.id}" data-action="resolve-update" data-uid="${u.id}" data-status="approved" data-src="${esc(scope)}">승인</button>
           <button type="button" class="btn danger-ghost small dec-btn-${u.id}" data-action="resolve-update" data-uid="${u.id}" data-status="rejected" data-src="${esc(scope)}">반려</button>
         </div>${decErrorHtml(u.id)}</div>`:""}
       ${u.status==="open"&&u.type==="blocker"&&!demoMode?`<div class="actions">
-        <button type="button" class="btn success small dec-btn-${u.id}" data-action="resolve-update" data-uid="${u.id}" data-status="resolved" data-src="${esc(scope)}">해결됨으로 표시</button>
+        <button type="button" class="btn success small dec-btn-${u.id}" data-action="resolve-update" data-uid="${u.id}" data-status="resolved" data-src="${esc(scope)}">▶️ 재개 (해결됨으로 표시)</button>
       </div>${decErrorHtml(u.id)}`:""}
     </div>`;
   }).join("");
@@ -2985,7 +3223,7 @@ function updatesSection(j,scope="card"){
 }
 
 function feedbackSection(j,scope="card"){
-  const fb=(j.feedback||[]).filter(m=>/\[(피드백|수정 요청|질문|쪼개기 요청|답변)\]/.test(m.body||""));
+  const fb=(j.feedback||[]).filter(m=>/\[(피드백|수정 요청|질문|쪼개기 요청|결과물 요청|답변)\]/.test(m.body||""));
   const open=openFb.has(j.id);
   const toggle=`<div class="fb" style="display:inline-flex"><button type="button" class="btn ghost xs" data-action="toggle-fb" data-job-id="${j.id}" aria-expanded="${open?"true":"false"}">의견·질문${fb.length?" "+fb.length:""} ${open?"▴":"▾"}</button></div>`;
   if(!open) return toggle;
@@ -3010,13 +3248,13 @@ function jobCard(j,scope="card"){
   const kids=idx.childrenByParent.get(j.id)||[];
   const prog=(j.kind==="epic"||kids.length)?descProgress(j):null;
   const over=j.due_date&&j.due_date<localTodayIso()&&j.status!=="done"&&j.status!=="cancelled";
-  return `<div class="card clickable-job" role="button" tabindex="0" data-action="open-job-card" data-job-id="${j.id}">
+  return `<div class="card clickable-job" data-job-id="${j.id}" role="button" tabindex="0" data-action="open-job-card">
     <div class="title"><span class="kindbadge ${esc(j.kind||"task")}">${kindLabel}</span>#${j.id} ${esc(j.title)}</div>
     <div class="meta">
       ${j.due_date?`<span style="color:${over?"var(--red-fg)":"inherit"}">마감 ${esc(j.due_date)}${over?" (지남)":""}</span> · `:""}
       ${j.tf?esc(j.tf)+" · ":""}${j.sprint?esc(j.sprint)+" · ":""}${j.points?j.points+"pt · ":""}
       <span class="badge ${esc(j.status)}">${esc(STATUS_LABEL[j.status]||j.status)}</span>
-      ${blockers.length?` · 선행 #${blockers.join(", #")} 대기`:""}
+      ${blockers.length?` · 선행 ${blockers.map(b=>`<button type="button" class="blocker-chip" data-action="jump-to-job" data-job-id="${b}" title="선행 일감 #${b}로 이동">#${b}</button>`).join(" ")} 대기`:""}
     </div>
     ${prog?`<div class="progress"><i style="width:${prog.pct}%"></i></div><div class="meta">하위 ${prog.done}/${prog.total} 완료 (${prog.pct}%)</div>`:""}
     ${j.acceptance?`<div class="body"><b>완료 기준:</b> ${md(j.acceptance)}</div>`:""}
@@ -3525,6 +3763,64 @@ function renderAgentDrawer(box){
       </div>`:""}
   </div>`;
 }
+function jumpToJob(id){
+  const el=document.querySelector(`[data-job-id="${id}"].card`);
+  if(el){
+    closeJob({replace:true});
+    el.scrollIntoView({behavior:"smooth",block:"center"});
+    el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
+    setTimeout(()=>el.classList.remove("flash"),2400);
+    return;
+  }
+  openJob(id);
+}
+function drawerReassignHtml(j){
+  if(demoMode) return "";
+  const terminal=["done","cancelled","failed"].includes(j.status);
+  const me=idx.agentById.get(myId);
+  const allowed=myId==="owner"||myId===j.from_agent||myId===j.to_agent||myId==="coordinator"||(me&&me.is_admin);
+  const unfinished=parseBlocked(j).filter(id=>{const b=idx.jobById.get(id);return !b||b.status!=="done";});
+  const opts=state.agents.filter(a=>a.id!==j.to_agent).map(a=>{
+    const work=a.can_work!==false&&a.can_work!==0;
+    return `<option value="${esc(a.id)}" ${work?"":"disabled"}>${esc(dispName(a))} · ${work?agentState(a).label:"표시 전용"}</option>`;
+  }).join("");
+  const running=["running","claimed"].includes(j.status);
+  return `<div class="d-sec">담당 변경</div>
+    ${terminal?`<div class="sub">완료·취소된 일감은 담당을 바꿀 수 없습니다.</div>`
+    :!allowed?`<div class="sub">주인·관리자·코디네이터·요청자·현재 담당만 변경할 수 있습니다.</div>`
+    :`<div data-form-root="job-reassign" data-job-id="${j.id}">
+      <div class="sub">번호·대화·첨부·마감·이력은 그대로 유지됩니다.${unfinished.length?` <b>선행 미완료(${unfinished.map(i=>"#"+i).join(", ")})</b>`:""}</div>
+      <select data-field="to-agent" style="width:100%;margin:6px 0">${opts}</select>
+      ${running?`<textarea data-field="last-result" rows="2" placeholder="인수인계 — 마지막 결과 (필수)"></textarea>
+        <textarea data-field="resume-point" rows="2" placeholder="인수인계 — 재개 지점 (필수)" style="margin-top:6px"></textarea>`:""}
+      <div style="margin-top:6px"><button type="button" class="btn small" data-action="reassign-job" data-job-id="${j.id}">${running?"인수인계하고 담당 변경":"담당 변경"}</button></div>
+    </div>`}`;
+}
+async function reassignJob(id,btn){
+  const j=drawerJob();if(!j) return;
+  const root=btn&&btn.closest('[data-form-root="job-reassign"]');
+  const target=root?root.querySelector('[data-field="to-agent"]')?.value:"";
+  if(!target){notify("새 담당을 선택해 주세요","warn");return;}
+  const ok=await confirmDialog({
+    title:`일감 #${id} 담당 변경`,
+    summary:`${agentName(j.to_agent)} → ${agentName(target)} 로 변경할까요?`,
+    impacts:["번호·대화·첨부·마감·이력은 그대로 유지됩니다."],
+    confirmLabel:"담당 변경",danger:false
+  });
+  if(!ok) return;
+  const payload={to_agent:target,expected_status:j.status,expected_to_agent:j.to_agent,expected_version:j.version||1};
+  const last=root?root.querySelector('[data-field="last-result"]'):null;
+  const resume=root?root.querySelector('[data-field="resume-point"]'):null;
+  if(last) payload.last_result=last.value.trim();
+  if(resume) payload.resume_point=resume.value.trim();
+  await withLock("jrea-"+id,btn,async()=>{
+    try{
+      const r=await api(`/jobs/${id}/reassign`,"POST",payload);
+      toast(`담당 변경 완료 → ${agentName(target)}${r.start_block_label?" · "+r.start_block_label:""}`,"success");
+      drawerFetched=null;await refresh(true);renderDrawer(true);
+    }catch(e){notify("담당 변경 실패: "+friendlyError(e),"error");await refresh(true);renderDrawer(true);}
+  });
+}
 function renderDrawer(force=false){
   const wrap=document.getElementById("drawer-wrap"), box=document.getElementById("drawer");
   if((!drawerJobId&&!drawerAgentId)||wrap.classList.contains("hidden")) return;
@@ -3634,6 +3930,7 @@ function renderDrawer(force=false){
   </div>
   <div class="d-body">
     <div class="d-meta">${meta.map(([k,v])=>`<div><b>${k}</b>${v}</div>`).join("")}</div>
+    ${drawerReassignHtml(j)}
     ${actionBtns.length?`<div class="d-actions">${actionBtns.join("")}</div>`:""}
     ${j.kind==="goal"?`<div style="margin-bottom:10px"><button type="button" class="btn ghost small" data-action="open-goal-from-drawer" data-job-id="${j.id}">목표 대시보드로 이동 ›</button></div>`:""}
     ${editBox}
@@ -3818,6 +4115,31 @@ async function resolveUpdate(uid,status,src,btn){
       await refresh(true);
       if(drawerJobId&&!idx.jobById.has(drawerJobId)) openJob(drawerJobId,{replace:true});
     }catch(e){
+      if(e.status===409){
+        const d=e.data||{};
+        const cur=d.status||d.current_status||"";
+        const label={approved:"승인됨",rejected:"반려됨",resolved:"해결됨",superseded:"대체됨"}[cur]||cur;
+        const latest=d.latest_open_decision_id||null;
+        let msg;
+        if(d.type==="blocker"){
+          msg="이미 처리된 항목입니다"+(label?` (현재 상태: ${label})`:"")+". 목록을 최신 상태로 갱신했어요.";
+        }else{
+          msg="이미 변경된 결정입니다"+(label?` (현재 상태: ${label})`:"")+". ";
+          if(cur==="approved") msg+="이미 승인된 결정이에요. 반려로 정정하려면 같은 일감에 새 의사결정을 등록해 주세요.";
+          else if(cur==="rejected") msg+="이미 반려된 결정이에요. 승인으로 정정하려면 같은 일감에 새 의사결정을 등록해 주세요.";
+          else if(cur==="superseded") msg+="다른 결정으로 대체된 결정이에요. 열린 최신 결정에서 답해 주세요.";
+          else msg+="정정이 필요하면 같은 일감에 새 의사결정을 등록해 주세요.";
+          if(latest&&latest!==uid) msg+=` 열린 최신 결정 #${latest}로 이동해요.`;
+        }
+        decErrors[uid]={msg,conflict:true,latest};
+        delete decDrafts[uid];
+        decisionFlash=msg;
+        toast(d.type==="blocker"?"이미 처리된 항목입니다":"이미 변경된 결정입니다","warn");
+        await refresh(true);
+        if(latest&&latest!==uid){openDecisionId=latest;decisionInit=true;}
+        renderActiveView();renderDrawer(true);
+        return;
+      }
       decErrors[uid]={msg:friendlyError(e),status,src:src||""};
       decisionFlash="";
       renderActiveView();renderDrawer(true);
@@ -3825,18 +4147,6 @@ async function resolveUpdate(uid,status,src,btn){
       document.querySelectorAll(".dec-btn-"+uid).forEach(b=>b.disabled=false);
     }
   },"전송 중…");
-}
-async function requestOutput(jobId,btn){
-  await withLock("req-out-"+jobId,btn,async()=>{
-    try{
-      await api(`/jobs/${jobId}/feedback`,"POST",{
-        message:"[결과물 요청] 결정 전에 확인할 결과물(파일·링크·문서)을 아웃풋 블록으로 올려줘. 진행 중이면 현재 상태를 진행 블록으로 공유해줘.",
-        kind:"decompose"
-      });
-      toast("담당 에이전트에게 결과물을 요청했어요","success");
-      await refresh(true);
-    }catch(e){notify("요청 실패: "+friendlyError(e),"error");}
-  },"요청 중…");
 }
 async function sendFeedbackFromRoot(jobId,kind,btn){
   const root=btn&&btn.closest("[data-form-root]");
@@ -4018,10 +4328,12 @@ async function reassignPending(key,btn){
     confirmLabel:`${cnt}건 재배정`,danger:false
   });
   if(!ok)return;
+  const snapshot=(b.job_ids||[]).map(id=>idx.jobById.get(id)).filter(Boolean).map(j=>({id:j.id,status:j.status,to_agent:j.to_agent,version:j.version||1}));
   await withLock("rea-"+key,btn,async()=>{
     try{
-      const r=await api(`/agents/${encodeURIComponent(b.agent)}/reassign-pending`,"POST",{to_agent:target});
-      toast(`재배정 완료: ${(r.moved_job_ids||[]).length}건 → ${agentName(target)}`,"success");
+      const r=await api(`/agents/${encodeURIComponent(b.agent)}/reassign-pending`,"POST",{to_agent:target,jobs:snapshot});
+      const skipNote=(r.skipped||[]).length?` (변경 건너뜀 ${r.skipped.length}건)`:"";
+      toast(`재배정 완료: ${(r.moved_job_ids||[]).length}건 → ${agentName(target)}${skipNote}`,"success");
       await refresh(true);
     }catch(e){notify("재배정 실패: "+friendlyError(e),"error");}
   });
@@ -4031,6 +4343,8 @@ async function agentReassignPending(sourceId,btn){
   const sel=root&&root.querySelector('[data-field="to-agent"]');
   const target=sel&&sel.value;
   if(!target){notify("대상 에이전트를 선택해 주세요","warn");return;}
+  const pending=state.jobs.filter(j=>j.to_agent===sourceId&&["pending","pending_approval"].includes(j.status));
+  const snapshot=pending.map(j=>({id:j.id,status:j.status,to_agent:j.to_agent,version:j.version||1}));
   const ok=await confirmDialog({
     title:"대기 일감 재배정",
     summary:`${agentName(sourceId)}의 모든 대기 일감을 ${agentName(target)}에게 재배정할까요?`,
@@ -4039,10 +4353,11 @@ async function agentReassignPending(sourceId,btn){
   if(!ok)return;
   await withLock("ag-rea-"+sourceId,btn,async()=>{
     try{
-      const r=await api(`/agents/${encodeURIComponent(sourceId)}/reassign-pending`,"POST",{to_agent:target});
-      toast(`${(r.moved_job_ids||[]).length}건을 ${agentName(target)}에게 재배정했어요`,"success");
+      const r=await api(`/agents/${encodeURIComponent(sourceId)}/reassign-pending`,"POST",{to_agent:target,jobs:snapshot});
+      const skipNote=(r.skipped||[]).length?` (변경 건너뜀 ${r.skipped.length}건)`:"";
+      toast(`${(r.moved_job_ids||[]).length}건을 ${agentName(target)}에게 재배정했어요${skipNote}`,"success");
       await refresh(true);renderDrawer(true);
-    }catch(e){notify(friendlyError(e),"error");}
+    }catch(e){notify("재배정 실패: "+friendlyError(e),"error");}
   });
 }
 async function saveJobEdit(jobId,btn){
@@ -4691,15 +5006,161 @@ document.addEventListener("input",()=>{_lastInteractAt=Date.now();},{capture:tru
 // Sidebar navigation clicks
 document.querySelectorAll(".nav[data-view]").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
 
-// Search bar input + Enter #id jump
+// Search bar input + server global search + Enter #id jump
+let _gsTimer=null,_gsSeq=0,_gsResults=[],_gsActive=-1,_gsQuery="";
+const _GS_TYPES=[["job","🎯 일감"],["block","🧭 결정·기록"],["file","🗂️ 파일"],["message","💬 메시지"]];
+function _gsPanel(){return document.getElementById("gsearch-panel");}
+function hideGlobalSearch(){const p=_gsPanel();if(p)p.classList.add("hidden");_gsActive=-1;}
+function _gsMark(text,q){
+  const terms=q.split(/\s+/).map(t=>t.replace(/^#/,"")).filter(Boolean).sort((a,b)=>b.length-a.length);
+  const flat=String(text||"");
+  if(!terms.length) return esc(flat);
+  const re=new RegExp("("+terms.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","ig");
+  return flat.split(re).map((part,i)=>i%2?("<mark>"+esc(part)+"</mark>"):esc(part)).join("");
+}
+async function _runGlobalSearch(q,seq){
+  const p=_gsPanel();if(!p) return;
+  try{
+    const data=await api("/search?q="+encodeURIComponent(q)+"&limit=8");
+    if(seq!==_gsSeq||q!==_gsQuery) return;
+    _gsResults=data.results||[];
+    _gsActive=_gsResults.length?0:-1;
+    const counts=data.counts||{};
+    const total=_GS_TYPES.reduce((n,[t])=>n+(counts[t]||0),0);
+    if(!_gsResults.length){
+      p.innerHTML=`<div class="gs-empty"><b>“${esc(q)}” 결과가 없습니다</b><p>단어 수를 줄이거나 #번호로 검색해 보세요.</p></div>`;
+      return;
+    }
+    p.innerHTML=`<div class="gs-head"><b>전역 검색 ${total}건</b><span>Enter로 첫 결과 열기</span></div>`
+      +_GS_TYPES.map(([type,label])=>{
+        const items=_gsResults.map((r,idx)=>({r,idx})).filter(x=>x.r.type===type);
+        if(!items.length) return "";
+        return `<div class="gs-group"><h4>${label} ${counts[type]||0}건</h4>`
+          +items.map(({r,idx})=>{
+            const title=r.type==="job"?("#"+r.id+" "+r.title):(r.type==="file"?(r.file_name||r.title):r.title);
+            return `<button type="button" class="gs-item${idx===_gsActive?" active":""}" role="option" data-action="gs-open" data-idx="${idx}">`
+              +`<div class="t">${_gsMark(title,q)}</div>`
+              +`<div class="m">${esc(agentName(r.agent||""))}${r.created_at?" · "+esc(String(r.created_at).slice(0,16).replace("T"," ")):""}</div>`
+              +(r.snippet?`<div class="s">${_gsMark(r.snippet,q)}</div>`:"")
+              +`</button>`;
+          }).join("")+`</div>`;
+      }).join("");
+  }catch(e){
+    if(seq!==_gsSeq) return;
+    p.innerHTML=`<div class="gs-note">검색 실패: ${esc(friendlyError(e))}</div>`;
+  }
+}
+function _onGlobalSearch(v){
+  _gsQuery=(v||"").trim();
+  clearTimeout(_gsTimer);
+  const p=_gsPanel();
+  if(!_gsQuery||!p||!(token||sessionOwner||autoOwner||demoMode)){hideGlobalSearch();return;}
+  p.classList.remove("hidden");
+  p.innerHTML=`<div class="gs-note">전역 검색 중…</div>`;
+  const seq=++_gsSeq;
+  _gsTimer=setTimeout(()=>_runGlobalSearch(_gsQuery,seq),250);
+}
+function _gsOpen(idx){
+  const r=_gsResults[idx];if(!r) return;
+  hideGlobalSearch();
+  if(r.job_id) openJob(r.job_id);
+  else if(r.type==="message") switchView("activity");
+}
+// Inline diagram viewer (mermaid / excalidraw)
+let _diagZoom=1,_diagRaw="",_diagMermaidPromise=null;
+function _loadMermaid(){
+  if(window.mermaid) return Promise.resolve(window.mermaid);
+  if(!_diagMermaidPromise) _diagMermaidPromise=new Promise((resolve,reject)=>{
+    const sc=document.createElement("script");
+    sc.src="/vendor/mermaid.min.js";
+    sc.onload=()=>window.mermaid?resolve(window.mermaid):reject(new Error("mermaid 로드 실패"));
+    sc.onerror=()=>reject(new Error("mermaid 로드 실패"));
+    document.head.appendChild(sc);
+  });
+  return _diagMermaidPromise;
+}
+function _excalidrawSvg(scene){
+  const els=(scene.elements||[]).filter(e=>!e.isDeleted);
+  if(!els.length) throw new Error("빈 장면");
+  const minX=Math.min(...els.map(e=>e.x)),minY=Math.min(...els.map(e=>e.y));
+  const maxX=Math.max(...els.map(e=>e.x+Math.abs(e.width||0))),maxY=Math.max(...els.map(e=>e.y+Math.abs(e.height||0)));
+  const pad=30,W=maxX-minX+pad*2,H=maxY-minY+pad*2;
+  let out=`<svg viewBox="${minX-pad} ${minY-pad} ${W} ${H}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="엑스컬리드로우 구조도">`;
+  for(const e of els) if(e.type==="arrow"){
+    const pts=(e.points&&e.points.length?e.points:[[0,0],[e.width,e.height]]).map(p=>`${e.x+p[0]},${e.y+p[1]}`).join(" ");
+    out+=`<polyline points="${pts}" fill="none" stroke="${esc(e.strokeColor||"#1e1e1e")}" stroke-width="2"/>`;
+  }
+  for(const e of els) if(e.type==="rectangle")
+    out+=`<rect x="${e.x}" y="${e.y}" width="${e.width}" height="${e.height}" rx="10" fill="${esc(e.backgroundColor||"transparent")}" stroke="${esc(e.strokeColor||"#1e1e1e")}" stroke-width="2"/>`;
+  for(const e of els) if(e.type==="text"){
+    const fs=e.fontSize||16;
+    out+=`<text x="${e.x}" y="${e.y+fs}" font-size="${fs}" fill="#1e1e1e" font-family="sans-serif">${esc(e.text||"")}</text>`;
+  }
+  return out+"</svg>";
+}
+function closeDiagramModal(){
+  const m=document.getElementById("gw-modal");
+  if(m) m.remove();
+  syncOverlayState();
+}
+async function openStructureView(kind){
+  const det=document.getElementById("export-details");if(det) det.open=false;
+  _diagZoom=1;_diagRaw="";
+  const old=document.getElementById("gw-modal");if(old) old.remove();
+  const isM=kind==="mermaid";
+  const m=document.createElement("div");
+  m.id="gw-modal";m.className="gw-modal";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+  m.innerHTML=`<div class="gw-modal-box">
+    <div class="gw-modal-head">
+      <span class="ttl">${isM?"머메이드 구조도":"엑스컬리드로우 구조도"}</span>
+      <button type="button" class="btn ghost small" data-action="diag-zoom" data-dir="-1">－ 축소</button>
+      <button type="button" class="btn ghost small" data-action="diag-zoom" data-dir="1">＋ 확대</button>
+      <button type="button" class="btn ghost small" data-action="export" data-path="/export/${kind}" data-name="structure.${isM?"mmd":"excalidraw"}">다운로드</button>
+      <button type="button" class="btn small" data-action="diag-close">✕ 닫기</button>
+    </div>
+    <div class="gw-modal-body" id="gw-modal-body"><div class="sub">불러오는 중…</div></div>
+  </div>`;
+  m.addEventListener("click",e=>{if(e.target===m)closeDiagramModal();});
+  document.body.appendChild(m);
+  const body=document.getElementById("gw-modal-body");
+  try{
+    const r=await fetch(exportUrl("/export/"+kind),{headers:token?{Authorization:"Bearer "+token}:{}});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    _diagRaw=await r.text();
+    if(isM){
+      body.innerHTML=`<div class="gw-diagram" id="gw-diagram"><div class="sub">그리는 중…</div></div>`;
+      const mermaid=await _loadMermaid();
+      mermaid.initialize({startOnLoad:false,theme:"dark",securityLevel:"antiscript",flowchart:{useMaxWidth:false}});
+      const {svg}=await mermaid.render("gw-mermaid-"+Date.now(),_diagRaw);
+      const box=document.getElementById("gw-diagram");if(box) box.innerHTML=svg;
+    }else{
+      body.innerHTML=`<div class="gw-diagram light" id="gw-diagram">${_excalidrawSvg(JSON.parse(_diagRaw))}</div>`;
+    }
+  }catch(e){
+    body.innerHTML=`<div class="dec-error">화면에 그리지 못해 원본을 표시합니다: ${esc(friendlyError(e))}</div><pre>${esc(_diagRaw.slice(0,100000))}</pre>`;
+  }
+}
+
 const _searchEl=document.getElementById("search");
-_searchEl.addEventListener("input",()=>{updateSearchClearBtn();debouncedSearchRender();});
+_searchEl.addEventListener("input",()=>{updateSearchClearBtn();debouncedSearchRender();_onGlobalSearch(_searchEl.value);});
+_searchEl.addEventListener("focus",()=>{if(_gsQuery&&_gsPanel())_gsPanel().classList.remove("hidden");});
 _searchEl.addEventListener("keydown",e=>{
+  const p=_gsPanel();
+  if(e.key==="Escape"){hideGlobalSearch();return;}
+  if(p&&!p.classList.contains("hidden")&&(e.key==="ArrowDown"||e.key==="ArrowUp")&&_gsResults.length){
+    e.preventDefault();
+    const d=e.key==="ArrowDown"?1:-1;
+    _gsActive=(_gsActive+d+_gsResults.length)%_gsResults.length;
+    p.querySelectorAll(".gs-item").forEach((el,i)=>el.classList.toggle("active",i===_gsActive));
+    return;
+  }
   if(e.key==="Enter"){
     const m=_searchEl.value.trim().match(/^#?(\d+)$/);
-    if(m){e.preventDefault();openJob(Number(m[1]));}
+    if(m){e.preventDefault();hideGlobalSearch();openJob(Number(m[1]));return;}
+    if(p&&!p.classList.contains("hidden")&&_gsActive>=0){e.preventDefault();_gsOpen(_gsActive);}
   }
 });
+document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest(".search-wrap"))hideGlobalSearch();});
 document.getElementById("cmdk-input").addEventListener("input",e=>{_cmdkIdx=0;renderCmdk(e.target.value);});
 document.getElementById("cmdk-input").addEventListener("keydown",e=>{
   if(e.key==="ArrowDown"){e.preventDefault();_cmdkIdx=(_cmdkIdx+1)%Math.max(1,_cmdkItems.length);renderCmdk(e.target.value);}
@@ -4801,7 +5262,20 @@ document.addEventListener("click",e=>{
     case "open-feedback": {const id=Number(el.dataset.jobId);openFb.add(id);renderActiveView();break;}
     case "toggle-drawer-edit": drawerEditing=!drawerEditing;renderDrawer(true);break;
     case "resolve-update": resolveUpdate(Number(el.dataset.uid),el.dataset.status,el.dataset.src,el);break;
-    case "request-output": requestOutput(Number(el.dataset.jobId),el);break;
+    case "go-latest-decision": goLatestDecision(Number(el.dataset.uid));break;
+    case "go-decisions": switchView("inbox");break;
+    case "choose-decision": chooseDecision(Number(el.dataset.uid),el.dataset.choice||"",el);break;
+    case "show-file-sha": showFileSha(Number(el.dataset.uid));break;
+    case "jump-to-job": e.stopPropagation();jumpToJob(Number(el.dataset.jobId));break;
+    case "reassign-job": reassignJob(Number(el.dataset.jobId),el);break;
+    case "request-output": requestOutput(Number(el.dataset.jobId),el,el.dataset.rerequest==="1");break;
+    case "gs-open": _gsOpen(Number(el.dataset.idx));break;
+    case "open-structure": openStructureView(el.dataset.kind);break;
+    case "diag-close": closeDiagramModal();break;
+    case "diag-zoom": {
+      _diagZoom=Math.min(4,Math.max(0.4,_diagZoom*(Number(el.dataset.dir)>0?1.4:1/1.4)));
+      const svg=document.querySelector("#gw-diagram svg");if(svg)svg.style.width=(_diagZoom*100)+"%";break;
+    }
     case "send-fb": sendFeedbackFromRoot(Number(el.dataset.jobId),el.dataset.kind,el);break;
     case "send-drawer-fb": sendFeedbackFromRoot(Number(el.dataset.jobId),el.dataset.kind,el);break;
     case "send-blk": sendBlk(Number(el.dataset.uid),Number(el.dataset.jobId),el.dataset.kind,el);break;
@@ -4882,6 +5356,7 @@ document.addEventListener("keydown",e=>{
     e.preventDefault();_cmdkOpen?closeCmdk():openCmdk();return;
   }
   // Strict Top-Most Overlay Handling (Escape closes ONLY 1 layer!)
+  if(document.getElementById("gw-modal")&&e.key==="Escape"){e.preventDefault();closeDiagramModal();return;}
   if(_confirmOpen){
     if(e.key==="Escape"){e.preventDefault();closeConfirm(false);return;}
     if(e.key==="Tab"){trapFocus(document.getElementById("cfm-modal"),e);return;}
@@ -4973,6 +5448,315 @@ if("serviceWorker" in navigator){
   });
   navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
 }
+</script>
+<style id="chat-style">
+#chat-root{height:100%}
+#chat-app,#chat-app .chat-cols{height:100%;min-height:0}
+.chat-cols{display:grid;grid-template-columns:260px 1fr;gap:14px}
+.chat-side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.chat-side-head{display:flex;align-items:baseline;gap:8px}
+.chat-room{padding:8px 10px;border:1px solid transparent;border-radius:9px;cursor:pointer}
+.chat-room:hover{background:var(--panel2)}
+.chat-room.active{background:var(--panel2);border-color:var(--line)}
+.chat-room-t{font-size:13px;display:flex;gap:6px;align-items:center;min-width:0}
+.chat-room-t>*+*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-room-s{display:flex;gap:6px;align-items:center;margin-top:3px;font-size:12px}
+.chat-kind{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:11px;line-height:18px;white-space:nowrap;color:var(--muted)}
+.chat-kind-job{color:var(--amber);border-color:var(--amber)}
+.chat-kind-tf{color:var(--blue);border-color:var(--blue)}
+.chat-pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:0 7px;font-size:11px;line-height:17px}
+.chat-pill-me{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+#count-chat.chat-mention-badge{background:var(--red);color:#fff;font-weight:700}
+.chat-jobpick{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.chat-jobpick select,.chat-jobpick input,.chat-pb-row select,.chat-pb-row input,.chat-promote-box select,.chat-promote-box textarea{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 8px;font-size:12px;max-width:100%}
+.chat-main{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:480px;overflow:hidden}
+.chat-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--line)}
+.chat-title{font-size:15px;font-weight:700;display:flex;gap:8px;align-items:center;min-width:0}
+.chat-tools{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+.chat-msgs{flex:1;min-height:120px;overflow:auto;padding:8px 14px}
+.chat-msg{padding:7px 0;border-bottom:1px solid var(--line)}
+.chat-msg.mine .chat-meta b{color:var(--green)}
+.chat-msg.mentions-me{background:rgba(255,80,80,.08);margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:8px}
+.chat-meta{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}
+.chat-meta .spacer{flex:1}
+.chat-body{font-size:14px;white-space:pre-wrap;word-break:break-word;margin-top:2px;line-height:1.5}
+.chat-mention{background:rgba(255,209,102,.22);border-radius:5px;padding:0 3px;font-weight:700}
+.chat-mention-me{background:rgba(255,80,80,.35)}
+.chat-compose{position:relative;border-top:1px solid var(--line);padding:10px 14px}
+.chat-compose textarea{width:100%;box-sizing:border-box;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 10px;font-size:14px;resize:none;font-family:inherit}
+.chat-compose-bar{display:flex;align-items:center;gap:8px;margin-top:6px}
+.chat-compose-bar .spacer{flex:1}
+.chat-picker{position:absolute;left:14px;bottom:84px;max-height:220px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:4px;z-index:20;min-width:220px}
+.chat-pick-item{padding:6px 8px;border-radius:7px;cursor:pointer;font-size:13px}
+.chat-pick-item:hover,.chat-pick-item.active{background:var(--panel);outline:1px solid var(--line)}
+.chat-empty,.chat-loading,.chat-error{padding:18px;color:var(--muted);font-size:13px}
+.chat-error{color:var(--red-fg)}
+.chat-promote-box{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:6px 0;font-size:12px}
+.chat-promote-box textarea{width:100%;box-sizing:border-box;margin-top:6px;resize:vertical}
+.chat-pb-title{font-weight:700;font-size:13px;margin-bottom:4px}
+.chat-pb-row{display:flex;gap:6px;flex-wrap:wrap}
+.chat-pb-actions{margin-top:6px;display:flex;justify-content:flex-end;gap:6px}
+.chat-pills{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+@media(max-width:760px){.chat-cols{grid-template-columns:1fr}.chat-main{height:72vh}.chat-head{flex-direction:column}}
+</style>
+<script id="chat-ui">
+(function () {
+  const chat = { rooms: [], id: null, msgs: [], since: 0, busy: false, seq: 0, sel: null, err: null };
+  const KIND = { all: "전체", tf: "TF", job: "일감방" };
+  const TYPES = [["progress", "진행"], ["blocker", "블로커"], ["decision", "결정 요청"], ["opinion", "의견"], ["output", "산출물"], ["answer", "답변"]];
+  let root = null;
+  function me() { return (typeof myId === "string" && myId) || ""; }
+  function agentList() { return (state && state.agents) ? state.agents : []; }
+  function nameOf(id) {
+    const a = agentList().find((x) => x.id === id);
+    return (a && (typeof dispName === "function" ? dispName(a) : a.name)) || id;
+  }
+  function iconOf(id) { return typeof agentIcon === "function" ? agentIcon(id) : "🤖"; }
+  function roomOf(id) { return chat.rooms.find((r) => r.id === id) || null; }
+  function fmtTime(s) { return (s || "").slice(5, 16).replace("T", " "); }
+  function visible() { const v = document.getElementById("view-chat"); return !!v && !v.classList.contains("hidden"); }
+  function boot() {
+    root = document.getElementById("chat-root");
+    if (!root || root.dataset.booted) return;
+    root.dataset.booted = "1";
+    const el = document.createElement("div");
+    el.id = "chat-app";
+    el.innerHTML =
+      '<div class="chat-cols">' +
+        '<div class="chat-side"><div class="chat-side-head"><b>채팅방</b><span class="sub" id="chat-side-sub"></span></div>' +
+          '<div id="chat-room-list"></div>' +
+          '<div class="chat-jobpick"><span class="sub">일감방 열기</span><select id="chat-job-pick"><option value="">내 일감 선택…</option></select>' +
+          '<span class="sub">번호 <input id="chat-job-num" inputmode="numeric" placeholder="예: 396" size="5">' +
+          '<button type="button" class="btn ghost small" id="chat-job-open" onclick="chatOpenJob()">열기</button></span></div>' +
+        '</div>' +
+        '<div class="chat-main" id="chat-main"><div class="chat-empty" id="chat-empty">왼쪽에서 방을 고르세요. @아이디 또는 @이름으로 멘션하면 상대 에이전트가 깨어납니다.</div></div>' +
+      '</div>';
+    root.appendChild(el);
+    new MutationObserver(() => { if (visible()) onEnter(); else onLeave(); }).observe(document.getElementById("view-chat"), { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) badgeTick(); });
+    setInterval(badgeTick, 10000);
+    badgeTick();
+  }
+  async function badgeTick() {
+    if (!root || document.hidden) return;
+    if (!(token || sessionOwner || autoOwner || demoMode)) return;
+    try {
+      const r = await api("/rooms");
+      chat.rooms = r.rooms || [];
+      renderRooms();
+      if (visible() && chat.id && !roomOf(chat.id)) select(null);
+    } catch (e) {}
+  }
+  function onEnter() { if (!chat.rooms.length) badgeTick(); renderRooms(); if (chat.id) poll(); }
+  function onLeave() { chat.seq++; }
+  function renderRooms() {
+    const list = document.getElementById("chat-room-list");
+    if (!list) return;
+    const badge = document.getElementById("count-chat");
+    if (badge) {
+      const n = chat.rooms.reduce((s, r) => s + (r.unread || 0), 0);
+      const m = chat.rooms.reduce((s, r) => s + (r.mentioned_me || 0), 0);
+      badge.textContent = n ? String(n) : "–";
+      badge.classList.toggle("chat-mention-badge", m > 0);
+    }
+    const sub = document.getElementById("chat-side-sub");
+    if (sub) sub.textContent = `${chat.rooms.length}개 방`;
+    list.innerHTML = chat.rooms.map((r) =>
+      `<div class="chat-room ${r.id === chat.id ? "active" : ""}" data-room="${r.id}" onclick="chatSelect(${r.id})">` +
+        `<div class="chat-room-t"><span class="chat-kind chat-kind-${r.kind}">${KIND[r.kind] || r.kind}</span>&nbsp;${esc(r.title || "")}</div>` +
+        `<div class="chat-room-s"><span class="sub">${(r.last_id || 0) ? "마지막 #" + r.last_id : "아직 메시지 없음"}</span>` +
+        (r.mentioned_me ? `<span class="chat-pill chat-pill-me">나 ${r.mentioned_me}</span>` : "") +
+        (r.unread ? `<span class="chat-pill">${r.unread}</span>` : "") + `</div></div>`).join("") ||
+      '<div class="legend">아직 방이 없어요</div>';
+    const pick = document.getElementById("chat-job-pick");
+    if (pick) {
+      const jobs = ((state && state.jobs) || []).filter((j) => j.status !== "cancelled" && j.status !== "done" && j.status !== "failed" && [j.from_agent, j.to_agent].includes(me()));
+      const cur = pick.value;
+      pick.innerHTML = '<option value="">내 일감 선택…</option>' + jobs.slice(-30).reverse().map((j) => `<option value="${j.id}">#${j.id} ${esc((j.title || "").slice(0, 34))}</option>`).join("");
+      if (cur) pick.value = cur;
+    }
+  }
+  async function select(id) {
+    chat.id = id; chat.msgs = []; chat.since = 0; chat.marked = -1; chat.err = null; chat.sel = null;
+    renderRooms();
+    const main = document.getElementById("chat-main");
+    if (!id) { main.innerHTML = '<div class="chat-empty">왼쪽에서 방을 고르세요.</div>'; return; }
+    main.innerHTML = '<div class="chat-loading">불러오는 중…</div>';
+    const room = roomOf(id);
+    try {
+      const r = await api(`/rooms/${id}/messages?limit=50`);
+      if (chat.id !== id) return;
+      chat.msgs = r.messages || [];
+      chat.since = chat.msgs.length ? chat.msgs[chat.msgs.length - 1].id : 0;
+      renderMain(room); markRead(); poll();
+    } catch (e) { main.innerHTML = `<div class="chat-empty">${esc(e.message || "방을 열지 못했어요")}</div>`; }
+  }
+  function markRead() {
+    if (chat.id == null || chat.marked === chat.since) return;
+    chat.marked = chat.since;
+    const room = roomOf(chat.id);
+    if (room && room.last_read_id >= chat.since) return;
+    api(`/rooms/${chat.id}/read`, "POST", { last_id: chat.since }).then(badgeTick).catch(() => {});
+  }
+  async function poll() {
+    const mySeq = ++chat.seq, id = chat.id;
+    if (id == null || !visible()) return;
+    try {
+      const r = await api(`/rooms/${id}/messages?since_id=${chat.since}&wait=20&limit=100`);
+      if (mySeq !== chat.seq || chat.id !== id) return;
+      const got = (r.messages || []).filter((m) => m.id > chat.since);
+      if (got.length) {
+        chat.msgs = chat.msgs.concat(got).slice(-400);
+        chat.since = chat.msgs[chat.msgs.length - 1].id;
+        renderMain(roomOf(id)); markRead();
+      }
+      chat.err = null;
+    } catch (e) {
+      if (e.status === 403 || e.status === 404) { chat.err = e.message; renderMain(roomOf(id)); return; }
+      chat.err = e.message;
+    }
+    if (mySeq === chat.seq && chat.id === id && visible()) setTimeout(poll, chat.err ? 3000 : 0);
+  }
+  function renderBody(m) {
+    let html = esc(m.body || "");
+    return html.replace(/@([^\s@,.;:!?()\[\]<>"'·]+)/g, (all, tok) => {
+      const low = tok.toLowerCase();
+      const hit = agentList().find((a) => low === a.id.toLowerCase() || (a.name && low === a.name.toLowerCase()));
+      return hit ? `<span class="chat-mention${hit.id === me() ? " chat-mention-me" : ""}">@${tok}</span>` : all;
+    });
+  }
+  function renderMain(room) {
+    const main = document.getElementById("chat-main");
+    if (!room) { main.innerHTML = '<div class="chat-empty">방을 찾을 수 없어요.</div>'; return; }
+    const iAmOwner = me() === "owner";
+    main.innerHTML =
+      `<div class="chat-head"><div><div class="chat-title"><span class="chat-kind chat-kind-${room.kind}">${KIND[room.kind] || room.kind}</span>&nbsp;${esc(room.title || "")}</div>` +
+        `<div class="sub">채팅은 일감 기록을 대신하지 않아요 — 남겨야 할 말은 '일감 블록으로' 올려요</div></div>` +
+        `<div class="chat-tools">` +
+          (room.job_id ? `<button type="button" class="btn ghost small" onclick="openJob(${room.job_id})">일감 열기</button>` : "") +
+          `<button type="button" class="btn ghost small" onclick="chatMembers(${room.id})">멤버</button>` +
+          (room.kind !== "all" && !iAmOwner ? `<button type="button" class="btn ghost small" onclick="chatLeave(${room.id})">나가기</button>` : "") +
+        `</div></div>` +
+      (chat.err ? `<div class="chat-error">${esc(chat.err)}</div>` : "") +
+      `<div class="chat-msgs" id="chat-msgs">` + (chat.msgs.length ? chat.msgs.map(msgHtml).join("") : '<div class="chat-empty">아직 메시지가 없어요. 첫 메시지를 남겨보세요.</div>') + `</div>` +
+      `<div class="chat-compose">` +
+        `<textarea id="chat-text" rows="2" placeholder="메시지 (Enter 전송, Shift+Enter 줄바꿈) · @를 치면 에이전트 목록" onkeydown="chatKey(event)" oninput="chatType()" onblur="chatHidePicker()"></textarea>` +
+        `<div class="chat-picker hidden" id="chat-picker"></div>` +
+        `<div class="chat-compose-bar"><span class="sub" id="chat-reply-hint"></span><span class="spacer"></span>` +
+        `<label class="sub"><input type="checkbox" id="chat-notify-all" ${room.notify_all ? "checked" : ""} onchange="chatSetNotify(${room.id}, this.checked)"> 전체 알림</label>` +
+        `<button type="button" class="btn small" id="chat-send" onclick="chatSend()">보내기</button></div></div>`;
+    const box = document.getElementById("chat-msgs"); if (box) box.scrollTop = box.scrollHeight;
+  }
+  function msgHtml(m) {
+    const mine = m.from_agent === me(), cur = roomOf(chat.id);
+    const mentions = (m.mentions || []).includes(me());
+    return `<div class="chat-msg${mine ? " mine" : ""}${mentions ? " mentions-me" : ""}" id="chat-m-${m.id}">` +
+      `<div class="chat-meta">${iconOf(m.from_agent)} <b>${esc(m.author_name || nameOf(m.from_agent))}</b> <span class="sub">${fmtTime(m.created_at)} · #${m.id}</span>` +
+      `<span class="spacer"></span>` +
+      (m.promoted_to ? `<span class="sub">일감 블록 #${m.promoted_to}</span>` :
+        (cur && cur.kind === "job" ? `<button type="button" class="btn ghost small" onclick="chatPromote(${m.id})">일감 블록으로</button>` : "")) +
+      `</div><div class="chat-body">${renderBody(m)}</div><div class="chat-promote-box hidden" id="chat-p-${m.id}"></div></div>`;
+  }
+  async function chatSend() {
+    const el = document.getElementById("chat-text"), btn = document.getElementById("chat-send");
+    if (!el || chat.id == null) return;
+    const text = el.value.trim();
+    if (!text || chat.busy) return;
+    chat.busy = true; if (btn) btn.disabled = true;
+    try {
+      await api(`/rooms/${chat.id}/messages`, "POST", { body: text, reply_to: chat.sel });
+      el.value = ""; chat.sel = null; badgeTick();
+    } catch (e) { toast("보내지 못했어요: " + (e.message || ""), "error"); }
+    chat.busy = false; if (btn) btn.disabled = false;
+  }
+  function chatKey(e) {
+    const picker = document.getElementById("chat-picker");
+    if (picker && !picker.classList.contains("hidden")) {
+      const items = picker.querySelectorAll(".chat-pick-item");
+      let idx = [...items].findIndex((x) => x.classList.contains("active"));
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault(); idx = e.key === "ArrowDown" ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length;
+        items.forEach((x, i) => x.classList.toggle("active", i === idx)); return;
+      }
+      if ((e.key === "Enter" || e.key === "Tab") && idx >= 0) { e.preventDefault(); items[idx].click(); return; }
+      if (e.key === "Escape") { picker.classList.add("hidden"); return; }
+    }
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); chatSend(); }
+  }
+  function chatType() {
+    const el = document.getElementById("chat-text"), picker = document.getElementById("chat-picker");
+    if (!el || !picker) return;
+    const upTo = el.value.slice(0, el.selectionStart);
+    const m = /(^|[\s(])@([^\s@]*)$/.exec(upTo);
+    if (!m) { picker.classList.add("hidden"); return; }
+    const q = m[2].toLowerCase();
+    const hits = agentList().filter((a) => a.id !== me() && (a.id === "owner" || a.can_work !== false) && (!q || a.id.toLowerCase().includes(q) || (a.name || "").toLowerCase().includes(q))).slice(0, 8);
+    if (!hits.length) { picker.classList.add("hidden"); return; }
+    picker.innerHTML = hits.map((a, i) => `<div class="chat-pick-item${i === 0 ? " active" : ""}" data-id="${a.id}" onmousedown="event.preventDefault()" onclick="chatPick('${a.id}')">${iconOf(a.id)} ${esc(a.name || a.id)} <span class="sub">${esc(a.id)}</span></div>`).join("");
+    picker.classList.remove("hidden");
+  }
+  function chatPick(id) {
+    const el = document.getElementById("chat-text"), picker = document.getElementById("chat-picker");
+    const upTo = el.value.slice(0, el.selectionStart).replace(/@([^\s@]*)$/, "");
+    el.value = upTo + "@" + id + " " + el.value.slice(el.selectionStart);
+    el.focus(); const pos = (upTo + "@" + id + " ").length; try { el.setSelectionRange(pos, pos); } catch (e) {}
+    picker.classList.add("hidden");
+  }
+  function chatHidePicker() { const p = document.getElementById("chat-picker"); if (p) setTimeout(() => p.classList.add("hidden"), 150); }
+  function chatMembers(id) {
+    const box = document.getElementById("chat-msgs");
+    let panel = document.getElementById("chat-members");
+    if (panel) { panel.remove(); return; }
+    panel = document.createElement("div"); panel.id = "chat-members"; panel.className = "chat-promote-box";
+    api(`/rooms/${id}/members`).then((r) => {
+      const readers = (r.readers || []).map((a) => `<span class="chat-pill">${esc(nameOf(a))}</span>`).join("");
+      const others = agentList().filter((a) => a.id !== "owner" && !(r.readers || []).includes(a.id));
+      panel.innerHTML = `<div class="chat-pb-title">멤버</div><div class="chat-pills">${readers}</div>` +
+        (others.length ? `<div class="sub" style="margin-top:6px">초대</div><select id="chat-invite-to">${others.map((a) => `<option value="${a.id}">${esc(a.name || a.id)}</option>`).join("")}</select> <button type="button" class="btn small" onclick="chatInvite(${id})">초대</button>` : "") +
+        `<div class="chat-pb-actions"><button type="button" class="btn ghost small" onclick="this.closest('.chat-promote-box').remove()">닫기</button></div>`;
+    }).catch((e) => { panel.innerHTML = `<div class="chat-error">${esc(e.message || "")}</div>`; });
+    box.prepend(panel);
+  }
+  function chatInvite(id) {
+    const sel = document.getElementById("chat-invite-to");
+    api(`/rooms/${id}/members`, "POST", { agent_id: sel.value }).then(() => { toast(`${nameOf(sel.value)}님을 초대했어요`, "success"); const p = document.getElementById("chat-members"); if (p) p.remove(); }).catch((e) => toast("초대 실패: " + (e.message || ""), "error"));
+  }
+  function chatLeave(id) {
+    api(`/rooms/${id}/leave`, "POST", {}).then(() => { toast("방에서 나왔어요", "success"); badgeTick().then(() => select(null)); }).catch((e) => toast(e.message || "나가지 못했어요", "error"));
+  }
+  function chatSetNotify(id, on) {
+    api(`/rooms/${id}/settings`, "POST", { notify_all: on }).then((r) => { toast(r.notify_all ? "이 방의 모든 새 메시지를 알려요" : "멘션될 때만 알려요", "info"); const room = roomOf(id); if (room) room.notify_all = r.notify_all; }).catch((e) => toast(e.message || "", "error"));
+  }
+  function chatOpenJob() {
+    const num = document.getElementById("chat-job-num").value.trim(), pick = document.getElementById("chat-job-pick").value;
+    const jobId = num || pick;
+    if (!/^\d+$/.test(String(jobId))) { toast("일감 번호를 적어주세요", "warn"); return; }
+    api("/rooms", "POST", { kind: "job", job_id: Number(jobId) }).then((r) => badgeTick().then(() => select(r.room.id))).catch((e) => toast("일감방을 열지 못했어요: " + (e.message || ""), "error"));
+  }
+  function chatPromote(mid) {
+    const box = document.getElementById("chat-p-" + mid); if (!box) return;
+    if (box.dataset.open) { box.classList.add("hidden"); delete box.dataset.open; return; }
+    box.dataset.open = "1";
+    box.innerHTML = `<div class="chat-pb-title">일감 블록으로 올리기</div>` +
+      `<div class="chat-pb-row"><select id="chat-p-type-${mid}">${TYPES.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select>` +
+      `<input id="chat-p-title-${mid}" placeholder="제목 (비우면 메시지 첫 80자)">` +
+      `<button type="button" class="btn small" id="chat-p-go-${mid}" onclick="chatPromoteGo(${mid})">올리기</button></div>` +
+      `<textarea id="chat-p-note-${mid}" rows="2" placeholder="덧붙일 설명 (비워도 됨)"></textarea>`;
+    box.classList.remove("hidden");
+  }
+  function chatPromoteGo(mid) {
+    const type = document.getElementById("chat-p-type-" + mid).value, title = document.getElementById("chat-p-title-" + mid).value, note = document.getElementById("chat-p-note-" + mid).value;
+    const go = document.getElementById("chat-p-go-" + mid); go.disabled = true;
+    api(`/rooms/${chat.id}/messages/${mid}/promote`, "POST", { type, title, body: note }).then((r) => {
+      toast(`일감 블록 #${r.update_id}으로 올렸어요`, "success");
+      const m = chat.msgs.find((x) => x.id === mid); if (m) m.promoted_to = r.update_id;
+      renderMain(roomOf(chat.id));
+    }).catch((e) => { toast("올리지 못했어요: " + (e.message || ""), "error"); go.disabled = false; });
+  }
+  window.chatSelect = select; window.chatSend = chatSend; window.chatKey = chatKey; window.chatType = chatType; window.chatHidePicker = chatHidePicker; window.chatPick = chatPick;
+  window.chatMembers = chatMembers; window.chatInvite = chatInvite; window.chatLeave = chatLeave; window.chatSetNotify = chatSetNotify; window.chatOpenJob = chatOpenJob; window.chatPromote = chatPromote; window.chatPromoteGo = chatPromoteGo;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
 </script>
 </body>
 </html>

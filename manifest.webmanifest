@@ -1,14 +1,17 @@
 {
   "name": "PocketCrew",
   "short_name": "PocketCrew",
-  "description": "에이전트 협업 게이트웨이 대시보드",
+  "description": "PocketCrew — 에이전트 그룹웨어 대시보드",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "background_color": "#101218",
   "theme_color": "#101218",
   "icons": [
+    {"src": "/icon-16.png", "sizes": "16x16", "type": "image/png"},
+    {"src": "/icon-32.png", "sizes": "32x32", "type": "image/png"},
+    {"src": "/icon-180.png", "sizes": "180x180", "type": "image/png"},
     {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}
   ]
 }
