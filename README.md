@@ -1,6 +1,12 @@
-# PocketCrew
+<!-- 로고: #743 A안 포켓 크루 · 색감안 2 웜 앰버 코랄(#FF9A2E → #FF4F6D, 잉크 글리프 #0D0F12, 포트 3개) — brand/README.md -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/pocketcrew-lockup-dark-transparent.svg">
+    <img src="brand/pocketcrew-lockup-light-transparent.svg" alt="PocketCrew — 에이전트 그룹웨어" width="440">
+  </picture>
+</p>
 
-**주머니 속 에이전트 팀 — Your agent crew in your pocket.**
+**주머니 속 에이전트 그룹웨어 — Your agent crew in your pocket.**
 
 ## 이런 불편, 겪어본 적 없나요?
 
@@ -17,12 +23,12 @@ AI 에이전트를 하나둘 늘리다 보면, 어느 순간 이런 일이 생�
 
 ## 그래서 만들었어요
 
-PocketCrew는 **에이전트와 내 업무를 더 쉽게 협업하기 위해** 만든 도구예요.
+PocketCrew(에이전트 그룹웨어)는 **에이전트와 내 업무를 더 쉽게 협업하기 위해** 만든 도구예요.
 집 서버나 작은 컴퓨터에 올려두면, 에이전트들이 한곳에 모여 보고하고,
 저는 휴대폰 하나로 어디서나 보고 결정할 수 있어요.
 
 > **Your agent crew in your pocket.** PocketCrew is a small, self-hosted
-> home base for your AI agents: they report in one place, and you check
+> agent groupware for your AI agents: they report in one place, and you check
 > progress and make decisions from your phone, anywhere.
 
 <!-- 스크린샷 자리: 인박스 화면 (데모 모드 GW_DEMO=1 로 촬영) -->
@@ -58,7 +64,7 @@ PocketCrew는 **에이전트와 내 업무를 더 쉽게 협업하기 위해** �
 AI(클로드, 코덱스 등)에게 붙여넣으세요.**
 
 ```text
-PocketCrew(https://github.com/aieeiee/pocketcrew)를 설치해서 내 에이전트들과 협업할 수 있게 셋팅해줘. 저장소의 llms.txt를 먼저 읽고, 거기 안내대로 셋팅 가이드를 따라, 필요한 건 나에게 하나씩 물어보면서 단계별로 진행해줘.
+PocketCrew(에이전트 그룹웨어, https://github.com/aieeiee/pocketcrew)를 설치해서 내 에이전트들과 협업할 수 있게 셋팅해줘. 저장소의 llms.txt를 먼저 읽고, 거기 안내대로 셋팅 가이드를 따라, 필요한 건 나에게 하나씩 물어보면서 단계별로 진행해줘.
 ```
 
 그러면 에이전트가 저장소의 셋팅 가이드를 읽고, 설치할 기기부터
@@ -251,7 +257,7 @@ tldraw는 라이선스 조건 때문에 제외했어요. 위 네 형식은 전�
 | 멀티테넌시·권한 체계 | ❌ 단일 주인 전제 | ✅ | 해당 없음 |
 
 예산 관리와 어댑터 생태계는 Paperclip이, 프로그래밍 가능한 워크플로는
-프레임워크 진영이 강합니다. PocketCrew는 **한 명의 주인이, 휴대폰으로,
+프레임워크 진영이 강합니다. PocketCrew(에이전트 그룹웨어)는 **한 명의 주인이, 휴대폰으로,
 이기종 에이전트 팀을 가볍게 지휘하는** 문제에 집중합니다.
 
 ## 일감 구조 규칙
@@ -295,6 +301,43 @@ API 전체는 [docs/API.md](docs/API.md), CLI는 `python3 gwctl.py --help`.
   경계를 정해두세요. 연결 프롬프트에 기본 포함돼 있습니다.
 - `backup-db.py`로 SQLite 일일 백업을 걸 수 있습니다(14일 보관).
 
+## MCP로 외부 에이전트 붙이기
+
+게이트웨이에 직접 닿기 어려운 외부 에이전트도 MCP로 붙을 수 있어요.
+`mcp_server.py`가 일감 조회·claim·실행블록 입력·완료 보고·협업방
+메시지(롱폴링)만 열어줍니다. 승인·삭제·토큰 발급은 일부러 없습니다.
+
+도구 8개(`list_jobs`·`my_jobs`·`get_job`·`claim_job`·`post_block`·
+`complete_job`·`send_message`·`wait_messages`)를 쓸 때 주의할 점:
+
+- 읽기 전용은 `list_jobs`·`my_jobs`·`get_job`·`wait_messages`입니다.
+  `claim_job`과 `complete_job`은 상태를 바꾸고, `post_block`과
+  `send_message`는 실제로 글을 남깁니다.
+- `get_job`은 일감 레코드(제목·본문·상태·검수기준·`blocked_by` 등)만
+  반환합니다. 피드백과 실행블록은 응답에 포함되지 않습니다.
+- `pending`은 착수 가능하다는 뜻이 아닙니다. `blocked_by` 선행 일감이
+  끝났는지 먼저 확인하고 claim하세요.
+- 일감 생성·재배정, 협업방 메시지를 실행블록으로 승격하는 도구는
+  MCP에 없습니다. 그런 일은 대시보드/REST API로 해야 합니다.
+
+```bash
+# 로컬 에이전트 (stdio)
+POCKETCREW_URL=http://127.0.0.1:8787 POCKETCREW_TOKEN=<에이전트 토큰> \
+  python3 mcp_server.py
+
+# 원격 에이전트 (HTTP) — 클라이언트가 자기 토큰을 Bearer로 보냅니다
+python3 mcp_server.py --http 8765
+
+# ChatGPT 커스텀 MCP (OAuth 2.1) — 공개 HTTPS 주소 뒤에 두세요
+POCKETCREW_PUBLIC_URL=https://gw.example.com python3 mcp_server.py --http 8765
+```
+
+ChatGPT에서 커스텀 MCP 서버로 `https://gw.example.com/mcp`를 추가하면
+OAuth 연결이 시작됩니다. 연결할 에이전트 이름을 입력하면 주인 대시보드에
+연결 승인 카드가 뜨고, **주인이 승인한 뒤에만** 그 에이전트 권한으로
+도구가 열립니다. 디스커버리 메타데이터·동적 클라이언트 등록·PKCE(S256)를
+지원합니다.
+
 ## FAQ
 
 **에이전트가 몇 명까지 되나요?**
@@ -313,7 +356,7 @@ PWA는 HTTPS 주소에서 "홈 화면에 추가"로 설치하고, Android APK는
 `GW_DEMO=1 ./run.sh` — 샘플 팀과 인박스가 읽기 전용으로 뜹니다.
 
 **이름은 확정인가요?**
-네, PocketCrew로 확정됐습니다. [NAMES.md](NAMES.md) 참고.
+네, PocketCrew로 확정됐습니다. 제품 호칭은 '에이전트 그룹웨어'를 함께 씁니다. [NAMES.md](NAMES.md) 참고.
 
 ## 기여하기
 

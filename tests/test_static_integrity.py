@@ -15,6 +15,7 @@ REQUIRED_SW_API_BYPASS = {
     "/insights", "/templates", "/planning", "/health", "/usage", "/harness",
     "/jobs", "/agents", "/files", "/collab", "/graph", "/pair",
     "/session", "/whoami", "/export", "/updates", "/links", "/logout",
+    "/rooms", "/search",
 }
 
 JS_BUILTINS = {

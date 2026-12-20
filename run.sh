@@ -25,7 +25,7 @@ SEED=""
 if [ "${1:-}" = "--seed" ]; then SEED="${2:-video}"; fi
 
 echo "──────────────────────────────────────────────"
-echo "  PocketCrew 게이트웨이"
+echo "  PocketCrew — 에이전트 그룹웨어"
 echo "  대시보드:  http://127.0.0.1:$PORT/dashboard"
 echo "  데모 체험: GW_DEMO=1 ./run.sh"
 echo "  휴대폰·PC 어디서나: README의 '어디서나 제어' 참고"

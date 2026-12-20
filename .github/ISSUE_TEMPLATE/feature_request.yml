@@ -1,0 +1,21 @@
+name: 기능 제안
+description: 새로 있으면 좋을 기능을 제안해 주세요
+title: "[제안] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 어떤 불편을 풀고 싶나요?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 제안하는 방식
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 지금은 어떻게 우회하고 있나요?

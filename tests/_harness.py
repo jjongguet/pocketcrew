@@ -55,6 +55,8 @@ class GatewayTestCase(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
+        if getattr(gateway, "chatrooms", None) is not None:
+            gateway.chatrooms._ready = False
         gateway.init_db()
         if self.demo_mode:
             gateway.seed_demo()

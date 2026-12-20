@@ -4,10 +4,10 @@
       <stop offset="0" stop-color="#0b1026"/><stop offset=".55" stop-color="#1b1145"/><stop offset="1" stop-color="#3b0f4f"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a3e635"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/>
+      <stop offset="0" stop-color="#FF9A2E"/><stop offset=".5" stop-color="#FF6B4A"/><stop offset="1" stop-color="#FF4F6D"/>
     </linearGradient>
     <radialGradient id="glow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity=".55"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="0" stop-color="#FF9A2E" stop-opacity=".55"/><stop offset="1" stop-color="#FF9A2E" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
@@ -20,16 +20,16 @@
     <line x1="1010" y1="305" x2="1110" y2="260"/>
   </g>
   <g>
-    <circle cx="880" cy="110" r="26" fill="#a3e635"><animate attributeName="cy" values="110;96;110" dur="5s" repeatCount="indefinite"/></circle>
-    <circle cx="990" cy="190" r="34" fill="#22d3ee"><animate attributeName="cy" values="190;204;190" dur="6s" repeatCount="indefinite"/></circle>
-    <circle cx="1080" cy="105" r="20" fill="#f472b6"><animate attributeName="cy" values="105;118;105" dur="4.5s" repeatCount="indefinite"/></circle>
-    <circle cx="1010" cy="305" r="24" fill="#facc15"><animate attributeName="cy" values="305;292;305" dur="5.5s" repeatCount="indefinite"/></circle>
+    <circle cx="880" cy="110" r="26" fill="#FF9A2E"><animate attributeName="cy" values="110;96;110" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="990" cy="190" r="34" fill="#FF4F6D"><animate attributeName="cy" values="190;204;190" dur="6s" repeatCount="indefinite"/></circle>
+    <circle cx="1080" cy="105" r="20" fill="#FFB35C"><animate attributeName="cy" values="105;118;105" dur="4.5s" repeatCount="indefinite"/></circle>
+    <circle cx="1010" cy="305" r="24" fill="#FFD166"><animate attributeName="cy" values="305;292;305" dur="5.5s" repeatCount="indefinite"/></circle>
     <circle cx="1110" cy="260" r="16" fill="#ffffff"><animate attributeName="cy" values="260;272;260" dur="4s" repeatCount="indefinite"/></circle>
   </g>
   <g font-family="'Segoe UI',system-ui,-apple-system,sans-serif">
-    <text x="72" y="118" font-size="26" letter-spacing="6" fill="#a3e635" font-weight="700">SELF-HOSTED · AGENT COLLABORATION</text>
+    <text x="72" y="118" font-size="26" letter-spacing="6" fill="#FF9A2E" font-weight="700">SELF-HOSTED · AGENT COLLABORATION</text>
     <text x="68" y="212" font-size="104" font-weight="900" fill="#ffffff">Pocket<tspan fill="url(#accent)">Crew</tspan></text>
-    <text x="72" y="272" font-size="34" fill="#e2e8f0">주머니 속 에이전트 팀</text>
+    <text x="72" y="272" font-size="34" fill="#e2e8f0">주머니 속 에이전트 그룹웨어</text>
     <text x="72" y="318" font-size="24" fill="#94a3b8">Your agent crew in your pocket.</text>
     <rect x="72" y="344" width="430" height="6" rx="3" fill="url(#accent)"/>
   </g>

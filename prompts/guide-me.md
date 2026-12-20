@@ -5,5 +5,5 @@
 하나씩 물어보면서 단계별로 안내합니다.
 
 ```text
-PocketCrew(https://github.com/aieeiee/pocketcrew)를 설치해서 내 에이전트들과 협업할 수 있게 셋팅해줘. 저장소의 llms.txt를 먼저 읽고, 거기 안내대로 셋팅 가이드를 따라, 필요한 건 나에게 하나씩 물어보면서 단계별로 진행해줘.
+PocketCrew(에이전트 그룹웨어, https://github.com/aieeiee/pocketcrew)를 설치해서 내 에이전트들과 협업할 수 있게 셋팅해줘. 저장소의 llms.txt를 먼저 읽고, 거기 안내대로 셋팅 가이드를 따라, 필요한 건 나에게 하나씩 물어보면서 단계별로 진행해줘.
 ```

@@ -1,0 +1,22 @@
+name: 사용 피드백
+description: 써보면서 불편했던 점, 좋았던 점을 편하게 남겨주세요
+title: "[피드백] "
+labels: ["feedback"]
+body:
+  - type: textarea
+    id: experience
+    attributes:
+      label: 어떤 상황에서 쓰셨나요?
+      description: 에이전트 몇 명을, 어떤 일에 붙여 쓰셨는지 알려주시면 큰 도움이 돼요.
+    validations:
+      required: true
+  - type: textarea
+    id: pain
+    attributes:
+      label: 가장 불편했던 순간은요?
+    validations:
+      required: true
+  - type: textarea
+    id: wish
+    attributes:
+      label: 이렇게 되면 좋겠다 싶은 게 있다면요?
